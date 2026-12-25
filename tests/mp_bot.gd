@@ -534,6 +534,8 @@ func _scenario_flow() -> void:
 		check(unique.size() == indices.size(), "no visitor was resolved twice on day %d" % day)
 		check(handled == indices.size(), "verdicts (%d) match resolved visitors (%d) on day %d" % [handled, indices.size(), day])
 		check(rows.size() >= Net.players.size(), "each employee has an individual report")
+		check(Quota.got() == int(total["correct"]) and Quota.need() > 0, "the team quota counts everyone (%d/%d)" % [Quota.got(), Quota.need()])
+		check(str(game.last_report["quota"]).begins_with("Quota "), "the report says how the quota went")
 		print("STATE money=%d day=%d" % [GameManager.money(), day])
 		var expected_file: Dictionary = CoopData.read(game.slot_path)
 		check(int(expected_file["campaign"]["money"]) == GameManager.money(), "the multiplayer save holds the shared funds")

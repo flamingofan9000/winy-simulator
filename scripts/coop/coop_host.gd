@@ -291,6 +291,7 @@ func start_day() -> void:
 		_roster = _build_roster(number)
 		_resolved = []
 		_used_events = []
+	Quota.open(number, _roster.size())
 	_extra_index = 1000 + _resolved.size()
 	for id: int in Net.players:
 		_make_desk(id)
@@ -928,6 +929,8 @@ func _stamp(id: int, stamp: String) -> void:
 					_send_wallet(helper)
 		_react_to_performance(id, correct, truth, stamp)
 	_send_wallet(id)
+	if mode != "showdown":
+		Quota.count(_team_correct())
 	_mark_dirty()
 	publish()
 	result["stamp"] = stamp
@@ -939,6 +942,16 @@ func _stamp(id: int, stamp: String) -> void:
 		result["hunt"] = true
 	Net.to(id, "desk.result", result)
 	_update_status(id)
+
+
+## Everyone's right answers today, including people who have since left.
+func _team_correct() -> int:
+	var total: int = 0
+	for report: Dictionary in _departed.values():
+		total += int(report["correct"])
+	for desk: OfficeSession in desks.values():
+		total += int(desk.report["correct"])
+	return total
 
 
 func _bonus(desk: OfficeSession, result: Dictionary, amount: int) -> void:
@@ -1058,8 +1071,10 @@ func _make_report() -> void:
 		rows.append({"name": data["seats"].get(seat, {}).get("name", "?"), "correct": report["correct"],
 			"wrong": report["wrong"], "unprocessed": report["unprocessed"], "earnings": report["earnings"],
 			"accuracy": 100 if seen == 0 else roundi(100.0 * int(report["correct"]) / seen)})
-	last_report = {"day": day_def.day, "total": total, "rows": rows, "money": GameManager.money(),
-		"reputation": data["campaign"]["reputation"], "bankrupt": GameManager.money() < -100}
+	var quota: String = Quota.verdict(Quota.settle(int(total["correct"])))
+	publish()
+	last_report = {"day": day_def.day, "total": total, "rows": rows, "money": GameManager.money(), "quota": quota,
+		"reputation": data["campaign"]["reputation"], "bankrupt": Quota.bankrupt()}
 	_store_day_state()
 	save_now()
 	Net.broadcast("day.report", last_report)
@@ -1074,13 +1089,15 @@ func _report_ready(id: int) -> void:
 		Net.broadcast("day.ready", {"names": report_ready.keys().map(name_of)})
 		return
 	var campaign: Dictionary = data["campaign"]
-	if GameManager.money() < -100:
+	if Quota.bankrupt():
 		campaign["money"] = 50
 		campaign["day_state"] = {}
+		campaign["quota"] = {}
 		show_ending("bankruptcy")
 		return
 	var limit: int = [8, 6, 5][GameManager.difficulty()] + 2 * (desks.size() - 1)
 	phase = "lobby"
+	Quota.charge_interest()
 	GameManager.advance_day()
 	if int(campaign["riny_admitted"]) >= limit:
 		campaign["riny_admitted"] = 2

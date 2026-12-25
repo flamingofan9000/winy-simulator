@@ -4,7 +4,7 @@ extends "res://tests/test_runner.gd"
 ## One group: add --only=walk (groups: modes, reception, floors, walk, desk,
 ## break, mirror, campaign, day15, day16, endings).
 
-const GROUPS: Array = ["modes", "reception", "floors", "walk", "desk", "break", "mirror", "campaign", "day15", "day16", "endings", "hunt", "menu"]
+const GROUPS: Array = ["modes", "reception", "floors", "walk", "desk", "break", "mirror", "campaign", "day15", "day16", "endings", "hunt", "menu", "beautiful"]
 
 
 func _run() -> void:
@@ -38,6 +38,47 @@ func _run() -> void:
 	AudioManager.stop_all()
 	await _frames(3)
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+
+## The Forward+ look. Headless draws nothing, but everything it builds is there.
+func test_beautiful() -> void:
+	var was: String = str(SettingsManager.value("graphics"))
+	SettingsManager.set_value("graphics", "insane")
+	check(Graphics.level_wanted() == "insane" and Graphics.needs_restart(), "choosing a look asks for a restart")
+	var forward: PackedStringArray = Graphics.restart_args(true)
+	var at: int = forward.find("--rendering-method")
+	check(at >= 0 and forward[at + 1] == "forward_plus" and at < forward.find("--"), "the restart switches renderer")
+	check(not Graphics.restart_args(false).has("forward_plus"), "Classic restarts without it")
+	var panel: SettingsPanel = SettingsPanel.new()
+	add_child(panel)
+	var choice: OptionButton = panel.find_child("graphics", true, false)
+	check(choice != null and choice.item_count == 3 and choice.selected == 2, "Settings offers all three looks")
+	panel.queue_free()
+
+	Graphics._start("insane")
+	_fresh_campaign(1, 6)
+	var hq: Node = await _hq("day")
+	await _frames(3)
+	check(not hq.floor_map.find_children("*", "DirectionalLight3D", true, false).is_empty(), "the sun is up outside")
+	hq.load_floor("G")
+	await _frames(3)
+	check(hq.floor_map.find_children("*", "OmniLight3D", false, false).size() > 5, "the ceiling lamps are lit")
+	var lit: int = 0
+	for material: ShaderMaterial in hq.floor_map._materials:
+		if material.shader == Graphics.painter.LIT_SURFACE:
+			lit += 1
+	check(lit > 0 and lit == hq.floor_map._materials.size(), "walls and floors take light")
+	check(hq.floor_map.environment.ssr_enabled and hq.floor_map.environment.sdfgi_enabled, "everything is on at the top level")
+	hq.quick_start()
+	await _frames(5)
+	var desk: Node = hq.booth._root
+	check(desk.find_children("*", "SpotLight3D", false, false).size() == 1, "the desk has its lamp")
+
+	await _close()
+	Graphics.painter.queue_free()
+	Graphics.painter = null
+	Graphics.active = "classic"
+	SettingsManager.set_value("graphics", was)
 
 
 # ---------------------------------------------------------------- helpers
@@ -951,7 +992,7 @@ func _open_day16(params: Dictionary = {}) -> Node:
 
 func test_endings() -> void:
 	var cases: Array = [
-		["bankruptcy", {"money": -150}],
+		["bankruptcy", {"money": -250}],
 		["riny_takeover", {"riny_admitted": 12}],
 	]
 	var earlier: Array = []

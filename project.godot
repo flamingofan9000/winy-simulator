@@ -11,14 +11,14 @@ config_version=5
 [application]
 
 config/name="Winy Simulator"
-config/version="1.0.0"
-config/update_repo="flamingofan9000/winy-simulator"
 config/description="A corporate identity verification simulator."
+config/version="1.1.0"
 run/main_scene="res://scenes/immersive/mode_select.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.05, 0.07, 0.12, 1)
 boot_splash/show_image=false
 config/icon="res://assets/sprites/icon.png"
+config/update_repo="flamingofan9000/winy-simulator"
 
 [autoload]
 
@@ -29,6 +29,7 @@ SceneManager="*res://scripts/core/scene_manager.gd"
 GameManager="*res://scripts/core/game_manager.gd"
 Net="*res://scripts/net/net_manager.gd"
 Updater="*res://scripts/core/updater.gd"
+Graphics="*res://scripts/core/graphics.gd"
 
 [debug]
 
@@ -42,13 +43,13 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 
+[editor]
+
+export/convert_text_resources_to_binary=false
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.03, 0.03, 0.05, 1)
-
-[editor]
-
-export/convert_text_resources_to_binary=false

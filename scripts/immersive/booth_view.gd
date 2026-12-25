@@ -250,12 +250,19 @@ func _build_desk() -> void:
 			_at(-0.42, z, 0.07), Vector3(0.13, 0.16, 0.115), office.select_stamp.bind(stamp)).nodes = [base, handle, tag]
 		index += 1
 
-	var grip: MeshInstance3D = _box(_at(-0.24, -0.09, 0.03), Vector3(0.07, 0.05, 0.06), "#2a2d35")
-	var barrel: MeshInstance3D = _box(_at(-0.22, -0.03, 0.07), Vector3(0.06, 0.05, 0.17), "#4a505c")
-	var sight_post: MeshInstance3D = _box(_at(-0.22, 0.04, 0.102), Vector3(0.015, 0.02, 0.015), "#ff4030")
-	var gun_text: Label3D = _upright("GUN", _at(-0.22, -0.03, 0.17))
-	_target("gun", "Gun: pick it up, then click the thing (G)", _at(-0.23, -0.05, 0.07), Vector3(0.11, 0.14, 0.22),
-		office.select_stamp.bind("gun")).nodes = [grip, barrel, sight_post, gun_text]
+	# Lying on its side on a cloth of its own, clear of the paperwork. The parts
+	# overlap so that it reads as one thing.
+	var mat: MeshInstance3D = _box(_at(-0.04, 0.8, 0.004), Vector3(0.25, 0.008, 0.32), "#3a2f3f")
+	var body: MeshInstance3D = _box(_at(0.0, 0.815, 0.026), Vector3(0.08, 0.036, 0.25), "#4a505c")
+	var ridge: MeshInstance3D = _box(_at(0.012, 0.815, 0.049), Vector3(0.034, 0.012, 0.23), "#8a909a")
+	var muzzle: MeshInstance3D = _box(_at(0.0, 0.944, 0.028), Vector3(0.042, 0.026, 0.012), "#12161f")
+	var grip: MeshInstance3D = _box(_at(-0.075, 0.728, 0.025), Vector3(0.12, 0.034, 0.068), "#6a4430", null, -0.28)
+	var guard: MeshInstance3D = _box(_at(-0.078, 0.8, 0.018), Vector3(0.014, 0.022, 0.095), "#4a505c")
+	var guard_front: MeshInstance3D = _box(_at(-0.055, 0.842, 0.018), Vector3(0.056, 0.022, 0.014), "#4a505c")
+	var trigger: MeshInstance3D = _box(_at(-0.048, 0.79, 0.018), Vector3(0.036, 0.018, 0.012), "#12161f")
+	var gun_text: Label3D = _upright("GUN", _at(0.12, 0.8, 0.085))
+	_target("gun", "Gun: pick it up, then click the thing (G)", _at(-0.04, 0.8, 0.05), Vector3(0.25, 0.1, 0.32),
+		office.select_stamp.bind("gun")).nodes = [mat, body, ridge, muzzle, grip, guard, guard_front, trigger, gun_text]
 
 	var scanner: MeshInstance3D = _box(_at(-0.04, 0.12, 0.03), Vector3(0.28, 0.06, 0.36), "#555b66")
 	var glass: MeshInstance3D = _box(_at(-0.04, 0.12, 0.064), Vector3(0.2, 0.008, 0.27), "#35e0c8")
@@ -267,10 +274,10 @@ func _build_desk() -> void:
 	var thumb_text: Label3D = _flat("THUMB PAD", _at(-0.11, -0.3, 0.014))
 	_target("thumb", "Thumb pad", _at(0.03, -0.3, 0.05), Vector3(0.21, 0.12, 0.2), office.scan.bind("thumb")).nodes = [thumb, thumb_pad, thumb_text]
 
-	var pad: MeshInstance3D = _box(_at(0.05, 0.8, 0.02), Vector3(0.22, 0.04, 0.26), "#6a5a86")
-	var sheet: MeshInstance3D = _box(_at(0.05, 0.8, 0.043), Vector3(0.15, 0.006, 0.2), "#f4f0e0")
-	var sign_text: Label3D = _upright("SIGN", _at(0.18, 0.87, 0.09))
-	_target("sign", "Signature pad", _at(0.05, 0.8, 0.04), Vector3(0.24, 0.1, 0.28), office.open_signature).nodes = [pad, sheet, sign_text]
+	var pad: MeshInstance3D = _box(_at(0.05, 1.12, 0.02), Vector3(0.22, 0.04, 0.26), "#6a5a86")
+	var sheet: MeshInstance3D = _box(_at(0.05, 1.12, 0.043), Vector3(0.15, 0.006, 0.2), "#f4f0e0")
+	var sign_text: Label3D = _upright("SIGN", _at(0.18, 1.19, 0.09))
+	_target("sign", "Signature pad", _at(0.05, 1.12, 0.04), Vector3(0.24, 0.1, 0.28), office.open_signature).nodes = [pad, sheet, sign_text]
 
 	_box(_at(0.34, -0.3, 0.02), Vector3(0.3, 0.04, 0.4), "#a9784a")
 	_box(_at(0.34, -0.36, 0.06), Vector3(0.1, 0.06, 0.1), "#c2554d")
@@ -322,6 +329,8 @@ func _build_desk() -> void:
 	_visitor.rotation.y = -PI / 2
 	_visitor.visible = false
 	_root.add_child(_visitor)
+	if Graphics.painter != null:
+		Graphics.painter.light_desk(_root, _at(0.0, 0.0))
 
 
 # ---------------------------------------------------------------- monitor

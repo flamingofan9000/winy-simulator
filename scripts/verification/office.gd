@@ -62,6 +62,7 @@ func _ready() -> void:
 	session = OfficeSession.new()
 	session.setup(mini(GameManager.day(), GameManager.LAST_DAY))
 	_day = session.day_def
+	Quota.open(_day.day, session.roster.size())
 	# Subtitles sit over the monitor so they never hide the stamps.
 	SceneManager.place_subtitles(420.0, 508.0, 510.0)
 	_build_booth()
@@ -85,7 +86,7 @@ func _ready() -> void:
 		start_shift()
 	else:
 		session.save_state()
-		var choice: Modal = show_modal("DAY %d - %s" % [_day.day, _day.title], _day.memo, ["Clock in"],
+		var choice: Modal = show_modal("DAY %d - %s" % [_day.day, _day.title], (_day.memo + "\n\n" + Quota.memo()).strip_edges(), ["Clock in"],
 			UIKit.BLUE, load("res://assets/sprites/logo_%s.png" % ("riny" if _day.corruption >= 4 else "winy")))
 		choice.chosen.connect(func(_index: int) -> void:
 			close_modal()
@@ -321,9 +322,11 @@ func _process(delta: float) -> void:
 	_cursor.position = get_local_mouse_position() + Vector2(10, 8)
 	var clock: int = 9 * 60 + int((session.roster.size() - session.visitors_left()) * 480.0 / maxf(1.0, session.roster.size()))
 	desktop.set_clock("%d:%02d" % [clock / 60, clock % 60])
-	_header.text = "DAY %d  %s   |   %s   |   $%d   |   Right %d  Wrong %d   |   Waiting: %d" % [
-		_day.day, _day.title, Story.company_name(_company_day()), GameManager.money(),
-		int(session.report["correct"]), int(session.report["wrong"]), session.visitors_left()]
+	Quota.count(int(session.report["correct"]))
+	_header.text = "DAY %d  %s   |   %s   |   %s   |   %s  Wrong %d   |   Waiting: %d" % [
+		_day.day, _day.title, Story.company_name(_company_day()), Quota.cash(GameManager.money()),
+		"Right %d" % int(session.report["correct"]) if Quota.need() <= 0 else "Quota %d/%d" % [Quota.got(), Quota.need()],
+		int(session.report["wrong"]), session.visitors_left()]
 	if finished or modal != null:
 		return
 	_ambient(delta)
@@ -968,12 +971,17 @@ func show_report() -> void:
 	frame.add_child(column)
 	column.add_child(UIKit.label("DAILY PERFORMANCE REPORT - DAY %d" % _day.day, 18, UIKit.BLUE))
 	var report: Dictionary = session.report
+	var quota: String = Quota.verdict(Quota.settle(int(report["correct"])))
 	var total: int = int(report["correct"]) + int(report["wrong"]) + int(report["unprocessed"])
 	var percent: float = 100.0 if total == 0 else 100.0 * float(report["correct"]) / total
 	column.add_child(UIKit.label("Rating %s    Accuracy %d%%    Correct %d    Mistakes %d    Walked out %d" % [
 		session.rating(), roundi(percent), report["correct"], report["wrong"], report["unprocessed"]], 13))
-	column.add_child(UIKit.label("Earnings today $%d    Balance $%d    Reputation %d/100" % [
-		report["earnings"], GameManager.money(), int(GameManager.campaign["reputation"])], 13))
+	column.add_child(UIKit.label("Earnings today %s    Balance %s    Reputation %d/100" % [
+		Quota.cash(int(report["earnings"])), Quota.cash(GameManager.money()), int(GameManager.campaign["reputation"])], 13))
+	if not quota.is_empty():
+		var line: Label = UIKit.label(quota, 13, UIKit.BAD if "MISSED" in quota else UIKit.TEAL)
+		line.name = "QuotaLine"
+		column.add_child(line)
 	var area: Array = UIKit.scroll_column(3)
 	column.add_child(area[0])
 	var list: VBoxContainer = area[1]
@@ -992,7 +1000,7 @@ func show_report() -> void:
 	var store: Button = UIKit.button("Corporate Store", open_report_store, Vector2(150, 32))
 	store.name = "Store"
 	row.add_child(store)
-	var next_text: String = "Back to Menu" if GameManager.replay else ("Retry Day" if GameManager.money() < -100 else "Next Day")
+	var next_text: String = "Back to Menu" if GameManager.replay else ("Retry Day" if Quota.bankrupt() else "Next Day")
 	var next: Button = UIKit.button(next_text, finish_day, Vector2(150, 32))
 	next.name = "NextDay"
 	row.add_child(next)
@@ -1026,13 +1034,15 @@ func finish_day() -> void:
 		GameManager.to_menu()
 		return
 	var campaign: Dictionary = GameManager.campaign
-	if GameManager.money() < -100:
+	if Quota.bankrupt():
 		campaign["money"] = 50
 		campaign["day_state"] = {}
+		campaign["quota"] = {}
 		GameManager.persist()
 		GameManager.show_ending("bankruptcy", "continue")
 		return
 	var limit: int = [8, 6, 5][GameManager.difficulty()]
+	Quota.charge_interest()
 	GameManager.advance_day()
 	if int(campaign["riny_admitted"]) >= limit:
 		campaign["riny_admitted"] = 2

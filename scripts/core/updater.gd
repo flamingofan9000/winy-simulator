@@ -24,6 +24,10 @@ var _api: String = "https://api.github.com"
 var _downloads: String = "https://github.com"
 
 
+## True once this copy has handed over to a downloaded one and is closing.
+var leaving: bool = false
+
+
 func _ready() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	if args.has("--testmode"):
@@ -178,12 +182,16 @@ func _start_downloaded() -> bool:
 		if arg != LAUNCHED_ARG:
 			args.append(arg)
 	args.append(LAUNCHED_ARG)
+	if RenderingServer.get_current_rendering_method() == "forward_plus":
+		args.insert(0, "forward_plus")
+		args.insert(0, "--rendering-method")
 	if DisplayServer.get_name() == "headless":
 		args.insert(0, "--headless")
 	if OS.create_process(OS.get_executable_path(), args) <= 0:
 		state["trying"] = false
 		_save_state(state)
 		return false
+	leaving = true
 	get_tree().quit.call_deferred()
 	return true
 

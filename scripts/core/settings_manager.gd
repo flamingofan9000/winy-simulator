@@ -10,7 +10,7 @@ const DEFAULTS: Dictionary = {
 	"text_speed": 1.0, "subtitles": true, "ui_scale": 1.0, "color_independent": false,
 	"difficulty": 1, "wallpaper": 0, "accent": 0, "icon_labels": true,
 	"presentation": "ask", "head_bob": true, "view_distance": 90.0,
-	"auto_update": false,
+	"auto_update": false, "graphics": "classic",
 }
 
 ## action -> [label, binding]. Bindings are "key:<physical keycode>" or "mouse:<button>".

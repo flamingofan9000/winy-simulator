@@ -52,7 +52,7 @@ func _ready() -> void:
 		desktop.notify.call_deferred("Showdown", "+100 per correct verdict, speed and streak bonuses, -75 per mistake.", 8.0)
 	else:
 		var memo: Modal = show_modal("DAY %d - %s" % [_day.day, _day.title],
-			_day.memo + "\n\nEach employee has their own booth. Money, reputation and records are shared.", ["Clock in"],
+			_day.memo + "\n\nEach employee has their own booth. Money, reputation and records are shared.\n" + Quota.memo(), ["Clock in"],
 			UIKit.BLUE, load("res://assets/sprites/logo_%s.png" % ("riny" if _day.corruption >= 4 else "winy")))
 		memo.chosen.connect(func(_index: int) -> void:
 			close_modal()
@@ -118,9 +118,10 @@ func _process(delta: float) -> void:
 		_header.text = "SHOWDOWN   |   %d:%02d left   |   Right %d  Wrong %d" % [int(_time_left) / 60, int(_time_left) % 60,
 			int(link.report["correct"]), int(link.report["wrong"])]
 	else:
-		_header.text = "DAY %d  %s   |   $%d   |   Right %d  Wrong %d   |   Your queue: %d  (department %d)" % [
-			_day.day, _day.title, GameManager.money(), int(link.report["correct"]), int(link.report["wrong"]),
-			link.visitors_left(), link.company_total]
+		_header.text = "DAY %d  %s   |   %s   |   %s  Wrong %d   |   Your queue: %d  (department %d)" % [
+			_day.day, _day.title, Quota.cash(GameManager.money()),
+			"Right %d" % int(link.report["correct"]) if Quota.need() <= 0 else "Team quota %d/%d" % [Quota.got(), Quota.need()],
+			int(link.report["wrong"]), link.visitors_left(), link.company_total]
 	if _awaiting > 0.0:
 		_awaiting -= delta
 		if _awaiting <= 0.0:
@@ -529,8 +530,12 @@ func _show_coop_report(data: Dictionary) -> void:
 	var seen: int = int(total["correct"]) + int(total["wrong"]) + int(total["unprocessed"])
 	column.add_child(UIKit.label("Combined accuracy %d%%    Correct %d    Mistakes %d    Walked out %d" % [
 		100 if seen == 0 else roundi(100.0 * int(total["correct"]) / seen), total["correct"], total["wrong"], total["unprocessed"]], 13))
-	column.add_child(UIKit.label("Earnings today $%d    Shared balance $%d    Reputation %d/100" % [
-		total["earnings"], int(data["money"]), int(data["reputation"])], 13))
+	column.add_child(UIKit.label("Earnings today %s    Shared balance %s    Reputation %d/100" % [
+		Quota.cash(int(total["earnings"])), Quota.cash(int(data["money"])), int(data["reputation"])], 13))
+	if not str(data.get("quota", "")).is_empty():
+		var line: Label = UIKit.label(str(data["quota"]), 13, UIKit.BAD if "MISSED" in str(data["quota"]) else UIKit.TEAL)
+		line.name = "QuotaLine"
+		column.add_child(line)
 	var area: Array = UIKit.scroll_column(3)
 	column.add_child(area[0])
 	var list: VBoxContainer = area[1]

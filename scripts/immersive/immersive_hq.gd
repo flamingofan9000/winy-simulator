@@ -134,7 +134,8 @@ func _build_interface() -> void:
 ## Chunky on foot, but documents and the monitor need every pixel at the desk.
 func _fit_resolution() -> void:
 	var seated: bool = booth != null and booth.seated
-	view.stretch_shrink = 1 if seated else clampi(int(SettingsManager.value("render_shrink")) - 1, 1, 5)
+	# Beautiful graphics are wasted on a chunky picture.
+	view.stretch_shrink = 1 if seated or Graphics.active != "classic" else clampi(int(SettingsManager.value("render_shrink")) - 1, 1, 5)
 
 
 func apply_settings() -> void:

@@ -121,12 +121,34 @@ func _game_tab(parent: VBoxContainer) -> void:
 func _video_tab(parent: VBoxContainer) -> void:
 	_option(parent, "Display mode", "display_mode", ["Windowed", "Maximized", "Borderless fullscreen", "Fullscreen"],
 		SettingsManager.DISPLAY_MODES, str(SettingsManager.value("display_mode")))
+	if Graphics.supported():
+		_graphics_row(parent)
 	_toggle(parent, "Vertical sync", "vsync")
 	_option(parent, "Frame rate limit", "max_fps", ["Unlimited", "30", "60", "120"], [0, 30, 60, 120], int(SettingsManager.value("max_fps")))
 	_option(parent, "3D resolution", "render_shrink", ["Full (sharp)", "Half", "Third (retro)", "Quarter (crunchy)"], [1, 2, 3, 4], int(SettingsManager.value("render_shrink")))
 	_slider(parent, "Field of view", "fov", 60.0, 100.0, 1.0)
 	_toggle(parent, "Head bob (first-person)", "head_bob")
 	_slider(parent, "View distance (metres)", "view_distance", 30.0, 150.0, 10.0)
+
+
+## Beautiful needs a different renderer, so it takes a restart to appear.
+func _graphics_row(parent: VBoxContainer) -> void:
+	var apply: Button = UIKit.button("Restart now", Graphics.restart, Vector2(150, 24), 12)
+	apply.name = "RestartGraphics"
+	var note: Label = UIKit.label("", 11, UIKit.TEAL, true)
+	note.name = "GraphicsNote"
+	var update: Callable = func() -> void:
+		# Restarting would drop everyone out of a shared shift.
+		apply.visible = Graphics.needs_restart() and not Net.active
+		note.visible = Graphics.needs_restart()
+		note.text = "Applies the next time you start the game." if Net.active else "Restart to see it. A shift in progress is saved."
+	_option(parent, "3D graphics", "graphics", ["Classic", "Beautiful", "Beautiful: everything on"], Graphics.LEVELS,
+		Graphics.level_wanted(), func(level: String) -> void:
+			SettingsManager.set_value("graphics", level)
+			update.call())
+	parent.add_child(note)
+	parent.add_child(apply)
+	update.call()
 
 
 func _audio_tab(parent: VBoxContainer) -> void:

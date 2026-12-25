@@ -55,7 +55,7 @@ static func new_campaign(difficulty_level: int, seed_value: int = 0) -> Dictiona
 		"correct": 0, "wrong": 0, "unprocessed": 0, "riny_admitted": 0, "winy_rejected": 0,
 		"reputation": 50, "history": [], "discoveries": [], "flags": {},
 		"learning": {"thumb": 0, "signature": 0, "card": 0, "face": 0, "trick": 0},
-		"day_state": {}, "boss": {}, "tutorials": [],
+		"day_state": {}, "boss": {}, "tutorials": [], "quota": {}, "interest": 0,
 	}
 
 

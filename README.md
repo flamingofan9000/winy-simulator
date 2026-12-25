@@ -44,6 +44,20 @@ To change your mind: Settings > Game > Presentation, or `Switch to Classic mode`
 
 Keys, volumes, FOV, mouse sensitivity, render resolution, difficulty and accessibility options are in Settings.
 
+## Quotas and debt
+
+Each day the department owes a number of correct verdicts (60, 70 or 80% of
+the visitors, by difficulty). Each one short is fined from the company money.
+In debt the store is out of reach and 10% interest is added overnight; past
+-$200 the company closes. Day 1 is a free practice day.
+
+## Beautiful graphics
+
+Settings > Video > 3D graphics. "Beautiful" restarts the game on Forward+ with
+real lamps, shadows and reflections; "everything on" adds bounced light and
+haze and wants a strong graphics card. Immersive mode and the 3D chases only,
+and not in the browser version.
+
 ## Multiplayer
 
 Main menu > **Multiplayer**. Two to four players; the host's game decides everything. Everyone needs the same version.

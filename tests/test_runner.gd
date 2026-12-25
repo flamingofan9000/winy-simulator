@@ -52,7 +52,7 @@ func _run() -> void:
 	for suffix: String in ["", ".bak", ".tmp"]:
 		DirAccess.remove_absolute("user://test_winy_save.json" + suffix)
 	SaveManager.data = SaveManager.default_data()
-	for name: String in ["data", "save", "menus", "settings", "update", "office", "desktop", "events", "incident", "day16", "clicks"]:
+	for name: String in ["data", "save", "menus", "settings", "update", "office", "quota", "desktop", "events", "incident", "day16", "clicks"]:
 		if only.is_empty() or only == name:
 			group = name
 			var before: int = failures.size()
@@ -544,6 +544,63 @@ func test_office() -> void:
 
 
 # ---------------------------------------------------------------- desktop
+
+## The day's target, the fine for missing it, and what debt does.
+func test_quota() -> void:
+	_fresh_campaign(1, 6)
+	Quota.open(6, 6)
+	check(Quota.need() == 4, "Normal asks for seven in ten")
+	Quota.count(3)
+	Quota.open(6, 9)
+	check(Quota.need() == 4 and Quota.got() == 3, "a resumed shift keeps its figure")
+	var money: int = GameManager.money()
+	var result: Dictionary = Quota.settle(2)
+	check(int(result["fine"]) == 80 and GameManager.money() == money - 80, "two short costs two fines")
+	Quota.settle(0)
+	check(GameManager.money() == money - 80, "it is only charged once")
+	check("MISSED" in Quota.verdict(Quota.state()), "the report says so")
+
+	_fresh_campaign(1, 1)
+	Quota.open(1, 4)
+	money = GameManager.money()
+	Quota.settle(0)
+	check(GameManager.money() == money, "the first day is free")
+
+	_fresh_campaign(1, GameManager.LAST_DAY)
+	Quota.open(GameManager.LAST_DAY, 8)
+	check(Quota.need() == 0 and Quota.memo().is_empty(), "no quota on the last day")
+
+	_fresh_campaign(1, 6)
+	GameManager.campaign["money"] = -55
+	Quota.open(6, 6)
+	check("IN DEBT" in Quota.memo() and Quota.cash(-55) == "-$55", "debt is spelled out")
+	check(not Quota.bankrupt(), "a little debt is survivable")
+	Quota.charge_interest()
+	check(GameManager.money() == -61 and int(GameManager.campaign["interest"]) == 6, "debt grows overnight")
+	GameManager.campaign["money"] = -201
+	check(Quota.bankrupt(), "past the limit the company closes")
+
+	_fresh_campaign(1, 6)
+	var office: Node = await _open(GameManager.OFFICE_SCENE)
+	check(Quota.need() > 0 and "QUOTA" in _modal_text(office.modal), "the morning memo names the quota")
+	_press(office.modal, "Choice0")
+	await _frames(3)
+	check("Quota 0/%d" % Quota.need() in office._header.text, "the header counts towards it")
+	money = GameManager.money()
+	office.show_report()
+	await _frames(2)
+	var line: Label = office.report_panel.find_child("QuotaLine", true, false)
+	check(line != null and "MISSED" in line.text and GameManager.money() < money, "the report charges the fine")
+
+
+func _modal_text(box: Node) -> String:
+	var text: String = ""
+	for label: Node in box.find_children("*", "Label", true, false):
+		text += (label as Label).text + "\n"
+	for label: Node in box.find_children("*", "RichTextLabel", true, false):
+		text += (label as RichTextLabel).text + "\n"
+	return text
+
 
 func test_desktop() -> void:
 	_fresh_campaign(1, 12)
