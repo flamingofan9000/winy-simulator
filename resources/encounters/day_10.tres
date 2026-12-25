@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_7jos2"]
+
+[resource]
+script = ExtResource("1_7jos2")
+day = 10
+title = "Two Lines"
+memo = "We have opened a second booth. You will run both. Use the BOOTH A / BOOTH B switch.
+
+Strange emails are going around. Do not open strange emails. Read them carefully instead."
+visitors = 7
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("winy_10", "riny_pro")
+riny_ratio = 0.45
+corruption = 3
+event_chance = 0.45
+two_booths = true
+announcements = PackedStringArray("Two lines are now forming. One of them is for something else.", "Your password has been changed by you, yesterday, apparently.")
+tutorial = PackedStringArray()

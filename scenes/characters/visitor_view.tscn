@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/verification/visitor_view.gd" id="1"]
+
+[node name="VisitorView" type="Control"]
+clip_contents = true
+layout_mode = 3
+offset_right = 390.0
+offset_bottom = 330.0
+script = ExtResource("1")
+
+[node name="Backdrop" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 75.0
+offset_top = 6.0
+offset_right = 315.0
+offset_bottom = 326.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Animator" type="AnimationPlayer" parent="."]

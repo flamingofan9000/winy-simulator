@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_gc0fq"]
+
+[resource]
+script = ExtResource("1_gc0fq")
+id = "own_call"
+title = "Incoming Call"
+rarity = "extreme"
+min_day = 9
+body = "Your desk phone rings. It is your own voice: 'Don't check your own record.' Click."
+choices = [{
+"effects": PackedStringArray("flag:own_call"),
+"label": "Hang up",
+"result": "You had already hung up."
+}]

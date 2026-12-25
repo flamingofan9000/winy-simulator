@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_5fq2c"]
+
+[resource]
+script = ExtResource("1_5fq2c")
+id = "company_name"
+title = "Registration Notice"
+rarity = "uncommon"
+min_day = 5
+body = "The company has been re-registered as 'Winy Compnay Ldt.' by someone in a hurry."
+choices = [{
+"effects": PackedStringArray("money:-10", "rep:6"),
+"label": "File a correction",
+"result": "The correction costs a little and restores a lot of dignity."
+}, {
+"effects": PackedStringArray("rep:-4", "flag:wrong_name"),
+"label": "Leave it",
+"result": "Customers now call us the Compnay. It sticks."
+}]

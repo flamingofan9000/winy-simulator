@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/upgrade_definition.gd" id="1_ao0ac"]
+
+[resource]
+script = ExtResource("1_ao0ac")
+id = "premium_license"
+display_name = "WinyOS Premium License"
+price = 300
+description = "No more account nags or update pop-ups."
+later_bonus = "No fake pop-ups cover your view."

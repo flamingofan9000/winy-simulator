@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/winy_enterprise.tres" id="1_ng7k1"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_004hb"]
+
+[resource]
+script = ExtResource("2_004hb")
+id = "winy_enterprise"
+display_name = "Winy Enterprise"
+role_title = "Volume-licensed Winy"
+first_day = 9
+verdict = "staff"
+look = {
+"accessory": "headset",
+"eyes": "dot",
+"glasses": false,
+"hair": "#6b4226",
+"hair_style": "flat",
+"height": 1.0,
+"jacket": "#1c1c24",
+"mole": "",
+"shirt": "#f4f4f4",
+"skin": "#f2c29a",
+"tie": "#c9a227",
+"tie_pattern": "dot"
+}
+voice_pitch = 0.85
+personality = "Speaks entirely in synergies."
+record = {
+"department": "Enterprise Solutions",
+"desk": "Suite 1",
+"employee_no": "9000",
+"height": "5'6\"",
+"hired": "2019",
+"license": "WE-7731-Q",
+"lunch": "catered lunch",
+"manager": "The Board",
+"signature": "seal",
+"thumb": "GRID SEAL"
+}
+requirement = "license"
+rule_text = "Staff. Thumb GRID SEAL. License key on the card must match the database."
+dialogue = ExtResource("1_ng7k1")

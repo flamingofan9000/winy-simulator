@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_myamp"]
+
+[resource]
+script = ExtResource("1_myamp")
+day = 9
+title = "Unreliable Equipment"
+memo = "The scanner is having a week. If it fails, scan again.
+
+An Enterprise customer is visiting. Check the license key."
+visitors = 7
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("winy_enterprise", "winy_exe", "biny")
+riny_ratio = 0.45
+corruption = 2
+event_chance = 0.4
+announcements = PackedStringArray("The scanner would like a day off.", "Is anyone else\'s mouse moving on its own? No reason.")
+tutorial = PackedStringArray()

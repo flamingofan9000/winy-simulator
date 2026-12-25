@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_omcbj"]
+
+[resource]
+script = ExtResource("1_omcbj")
+day = 5
+title = "Misleading Statements"
+memo = "Some visitors are saying true things to seem honest. This is very dishonest of them.
+
+Biny from Accounting and a piece of software are due today. Check the Manual for their rules."
+visitors = 6
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("biny", "winy_exe")
+riny_ratio = 0.45
+corruption = 1
+event_chance = 0.3
+announcements = PackedStringArray("The third floor reports \'a guy\'. There is no third floor.", "Please stop printing other employees.")
+tutorial = PackedStringArray()

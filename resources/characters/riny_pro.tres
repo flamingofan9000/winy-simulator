@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/riny_pro.tres" id="1_3ioa4"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_h2anx"]
+
+[resource]
+script = ExtResource("2_h2anx")
+id = "riny_pro"
+display_name = "Riny Pro"
+role_title = "Premium impostor"
+first_day = 6
+verdict = "riny"
+look = {
+"accessory": "gold_pin",
+"eyes": "sly",
+"glasses": false,
+"hair": "#6b4226",
+"hair_style": "tuft_l",
+"height": 1.0,
+"jacket": "#2b3a6b",
+"mole": "l",
+"shirt": "#f4f4f4",
+"skin": "#f2c29a",
+"tie": "#2f8f4e",
+"tie_pattern": "stripe"
+}
+voice_pitch = 0.88
+personality = "Riny with a subscription."
+rule_text = "Riny with premium tools. Something will always be faked."
+dialogue = ExtResource("1_3ioa4")

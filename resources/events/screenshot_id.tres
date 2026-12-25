@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_j3ipi"]
+
+[resource]
+script = ExtResource("1_j3ipi")
+id = "screenshot_id"
+title = "Screenshot Identification"
+rarity = "uncommon"
+min_day = 4
+body = "Memo from the lobby: the next visitor has no card, only a screenshot of one. A screenshot is not identification. Use something else."
+choices = [{
+"effects": PackedStringArray("next:screenshot"),
+"label": "Understood",
+"result": "You sharpen your thumb pad."
+}]

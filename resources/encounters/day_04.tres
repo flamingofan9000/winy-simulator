@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_tjtto"]
+
+[resource]
+script = ExtResource("1_tjtto")
+day = 4
+title = "Counterfeit Thursday"
+memo = "Forged documents have been found in the lobby. A real company seal has SIX points.
+
+Second: a small colleague from the Mailroom is visiting. Admit registered staff with the blue STAFF stamp."
+visitors = 6
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("tiny")
+riny_ratio = 0.45
+corruption = 1
+event_chance = 0.3
+announcements = PackedStringArray("Someone has been printing things. Lots of things.", "If you hear tapping in the vents, that is the vents.")
+tutorial = PackedStringArray()

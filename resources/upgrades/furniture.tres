@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/upgrade_definition.gd" id="1_cs63x"]
+
+[resource]
+script = ExtResource("1_cs63x")
+id = "furniture"
+display_name = "Comfortable Office Chair"
+price = 130
+description = "Visitors wait longer in a nicer lobby."
+later_bonus = "Maximum health increased."

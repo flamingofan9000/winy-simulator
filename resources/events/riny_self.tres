@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_mrk5h"]
+
+[resource]
+script = ExtResource("1_mrk5h")
+id = "riny_self"
+title = "Unattended Scan"
+rarity = "rare"
+min_day = 6
+body = "While you were looking away, Riny leaned in and started scanning his own thumb. 'Just verifying myself,' he says."
+choices = [{
+"effects": PackedStringArray("money:35", "rep:4"),
+"label": "Stamp the printout RINY",
+"result": "He snatches the printout and runs, but the guard was watching. Bonus!"
+}, {
+"effects": PackedStringArray("learn:2", "flag:riny_knows"),
+"label": "Watch quietly",
+"result": "He approves himself in pencil. You erase it after he leaves. Mostly."
+}]

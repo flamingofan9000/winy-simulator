@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_7an56"]
+
+[resource]
+script = ExtResource("1_7an56")
+day = 6
+title = "Noises From Inside"
+memo = "Staff report someone inside the building after hours, wearing a tie.
+
+Security says the cameras are fine. Security has not looked at the cameras."
+visitors = 6
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("winy_10", "tiny")
+riny_ratio = 0.45
+corruption = 1
+event_chance = 0.35
+announcements = PackedStringArray("To whoever moved all the chairs to face the wall: why.", "The night cleaner would like to know who said goodnight.")
+tutorial = PackedStringArray()

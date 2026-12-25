@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_0b88v"]
+
+[resource]
+script = ExtResource("1_0b88v")
+title = "Orientation"
+memo = "Welcome to Winy Company Ltd!
+
+Your job: decide who is Winy, who is Riny, and who should go home.
+
+The Manual on your desk is always right. Have a WINY day!"
+features = PackedStringArray("card", "database", "face", "questions", "belongings")
+guests = PackedStringArray()
+announcements = PackedStringArray("Good morning! Remember: a verified Winy is a happy Winy.", "The cafeteria is serving Tuesday.")
+tutorial = PackedStringArray("Click the ID CARD on the desk to pick it up. Cards can be dragged around.", "Open the EMPLOYEE DATABASE on your computer and compare the card with the record.", "Click the visitor\'s face, hair or tie to inspect it closely. INTERCOM asks questions.", "When you are sure, press a STAMP, then click the ENTRY FORM. The MANUAL explains every rule.")

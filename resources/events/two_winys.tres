@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_7vogm"]
+
+[resource]
+script = ExtResource("1_7vogm")
+id = "two_winys"
+title = "Two Originals"
+rarity = "rare"
+min_day = 6
+body = "Two visitors are arguing at the door. Both claim to be the original Winy. Verify them one at a time; at most one can be right."
+choices = [{
+"effects": PackedStringArray("next:two_winys"),
+"label": "Send in the first",
+"result": "Take your time. Only the evidence counts."
+}]

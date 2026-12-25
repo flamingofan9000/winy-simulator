@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_hf1it"]
+
+[resource]
+script = ExtResource("1_hf1it")
+id = "printer"
+title = "Printer Prophecy"
+rarity = "rare"
+min_day = 8
+body = "The printer, unplugged, prints one page: 'THE TERMINALS REMEMBER. THREE OF THEM.'"
+choices = [{
+"effects": PackedStringArray("flag:prophecy"),
+"label": "Keep the page",
+"result": "You fold it into your pocket."
+}, {
+"effects": PackedStringArray(),
+"label": "Recycle it",
+"result": "It goes in the Recycle Bin, which is not how paper works."
+}]

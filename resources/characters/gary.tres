@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/gary.tres" id="1_nyrr0"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_3cgx5"]
+
+[resource]
+script = ExtResource("2_3cgx5")
+id = "gary"
+display_name = "Gary"
+role_title = "A completely normal person"
+first_day = 3
+look = {
+"accessory": "",
+"eyes": "tired",
+"glasses": false,
+"hair": "#4a3423",
+"hair_style": "bald",
+"height": 1.0,
+"jacket": "#c2554d",
+"mole": "",
+"shirt": "#c2554d",
+"skin": "#d9a27a",
+"tie": "#000000",
+"tie_pattern": "none"
+}
+voice_pitch = 0.75
+personality = "Lost. Very patient about it."
+rule_text = "Not in the database. Reject and point to the exit."
+dialogue = ExtResource("1_nyrr0")

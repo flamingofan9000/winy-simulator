@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_geodq"]
+
+[resource]
+script = ExtResource("1_geodq")
+day = 15
+title = "THE WINY INCIDENT"
+memo = "Everyone is Winy.
+
+Everyone is Winy.
+
+Please verify accordingly."
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("riny_pro")
+riny_ratio = 0.5
+corruption = 5
+event_chance = 0.0
+announcements = PackedStringArray("All employees are Winy. All Winys are employees.", "The CEO is Winy. The CEO is applying to be CEO.", "Cameras are being let go.")
+tutorial = PackedStringArray()

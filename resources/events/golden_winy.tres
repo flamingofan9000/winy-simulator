@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_2kn03"]
+
+[resource]
+script = ExtResource("1_2kn03")
+id = "golden_winy"
+title = "The Golden Winy"
+rarity = "extreme"
+min_day = 3
+body = "A Winy made of solid brass walks past the window, nods, and leaves a tip."
+choices = [{
+"effects": PackedStringArray("money:150", "flag:golden"),
+"label": "Take the tip",
+"result": "It is a very good tip."
+}]

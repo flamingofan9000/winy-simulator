@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/upgrade_definition.gd" id="1_d0c7o"]
+
+[resource]
+script = ExtResource("1_d0c7o")
+id = "fast_scanner"
+display_name = "Faster ID Scanner"
+price = 150
+description = "Card and thumb scans finish almost instantly."
+later_bonus = "Your stapler recharges much faster."

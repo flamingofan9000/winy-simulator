@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_43ph7"]
+
+[resource]
+script = ExtResource("1_43ph7")
+day = 2
+title = "Thumbs Up"
+memo = "Good news: we bought a thumbprint scanner. It is almost new.
+
+Drag the ID card onto the SCANNER to check it, and use the THUMB PAD to read a thumb."
+visitors = 5
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb")
+guests = PackedStringArray()
+riny_ratio = 0.4
+announcements = PackedStringArray("Please do not feed the scanner.", "Friendly reminder: thumbs are personal.")
+tutorial = PackedStringArray("New: the THUMB PAD. A clean thumbprint cannot lie. A dirty one can.")

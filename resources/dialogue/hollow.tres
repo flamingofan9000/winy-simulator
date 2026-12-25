@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://scripts/verification/dialogue_set.gd" id="1_hollow"]
+
+[resource]
+script = ExtResource("1_hollow")
+lines = {
+"accused": ["Me? No. I'm Winy. I'm Winy.", "That's hurtful. I think."],
+"annoyed": ["You asked me that. You did ask.", "Okay. Again."],
+"approved": ["Thank you for opening.", "In. In. In."],
+"breakfast": ["Toast.", "I don't remember. Is that bad?"],
+"department": ["{department}.", "I'm in {department}."],
+"desk": ["Desk {desk}.", "I sit at {desk}. All night, sometimes."],
+"greet": ["Hi! It's me. Winy. Probably the only one.", "Morning! I brought my face.", "Winy, reporting. Please open the door."],
+"lunch": ["{lunch}. Obviously.", "I always bring {lunch}. I never eat it."],
+"manager": ["My manager is {manager}.", "{manager}. Lovely person. Very quiet lately."],
+"mistaken_riny": ["...you saw.", "Next time I wear you."],
+"mistaken_staff": ["Staff. Yes. Staff. Open.", "A pass. A door. Good."],
+"number": ["Employee number {employee_no}.", "It's {employee_no}. I think."],
+"recurring_approved": ["You let me in before.", "I remember your chair."],
+"recurring_rejected": ["You shut the door. Doors are soft.", "I waited."],
+"rejected": ["No.", "That is not the word."],
+"shot": ["LOUD. So LOUD.", "That... is not... a stamp."],
+"repeat": ["I never left.", "Still here."],
+"sign": ["Sure. My name.", "Like this? Like this."],
+"thumb": ["Of course. Press.", "Which thumb? Either. They match."],
+"trick_lie": ["Oh yes. The {event}. I was there.", "The {event}. Good times."],
+"trick_truth": ["There was no {event}.", "No."],
+"waiting": ["Take your time.", "I don't mind waiting. I really don't.", "My legs are fine. They're fine."]
+}

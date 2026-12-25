@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_nb46q"]
+
+[resource]
+script = ExtResource("1_nb46q")
+day = 14
+title = "Missing Persons"
+memo = "Some colleagues are missing from the database. If a record is gone, restore it.
+
+Mr. Abacus, Mrs. Penn and the third floor are unavailable for comment."
+visitors = 8
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("riny_pro", "winy_exe", "gary", "tiny")
+riny_ratio = 0.55
+corruption = 4
+event_chance = 0.55
+two_booths = true
+announcements = PackedStringArray("Riny has been seen in the Server Room, the Break Room, and the Server Room.", "Please remember who you are.")
+tutorial = PackedStringArray()

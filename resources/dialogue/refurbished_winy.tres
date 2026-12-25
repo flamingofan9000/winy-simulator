@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://scripts/verification/dialogue_set.gd" id="1_6uwov"]
+
+[resource]
+script = ExtResource("1_6uwov")
+lines = {
+"accused": ["Excuse me?", "That is a serious thing to say before 10 a.m."],
+"annoyed": ["You already asked me that.", "Are you writing any of this down?", "I have a meeting. I have SEVERAL meetings."],
+"approved": ["Thank you!", "Great. To the desk I go."],
+"breakfast": ["They replaced my breakfast. Under warranty."],
+"department": ["{department}.", "I'm in {department}."],
+"desk": ["Desk {desk}.", "I sit at {desk}."],
+"greet": ["Good as new! Legally 'good as new'.", "Hello. Minor cosmetic wear."],
+"lunch": ["{lunch}. Obviously.", "I always bring {lunch}."],
+"manager": ["My manager is {manager}.", "{manager}. Lovely person."],
+"mistaken_riny": ["RINY? I have never been so insulted.", "I am NOT him. He owes me a stapler."],
+"mistaken_staff": ["A visitor pass? I WORK here.", "Staff? Well, technically."],
+"number": ["Employee number {employee_no}.", "It's {employee_no}. I think."],
+"recurring_approved": ["You let me in last time. Good times.", "My favourite checker!"],
+"recurring_rejected": ["You turned me away last time. I remember.", "Please be nicer than yesterday."],
+"rejected": ["Oh. Okay. I'll just go.", "HR will hear about this. Eventually."],
+"repeat": ["It's still me from before.", "Back again. The doors, you know."],
+"sign": ["Sure, I'll sign.", "My best autograph, coming up."],
+"thumb": ["Press here? Okay.", "Mind the jam on my thumb. Kidding. Mostly."],
+"trick_lie": ["Oh yes, the {event}. Wonderful. I loved it.", "The {event}! I still have the t-shirt."],
+"trick_truth": ["What {event}? We never had that.", "I don't think that happened."],
+"waiting": ["Take your time. Not that much time.", "My legs are filing a complaint.", "I have grown a small beard."]
+}

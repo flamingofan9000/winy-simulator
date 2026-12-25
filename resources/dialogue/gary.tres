@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://scripts/verification/dialogue_set.gd" id="1_r2d4m"]
+
+[resource]
+script = ExtResource("1_r2d4m")
+lines = {
+"accused": ["Excuse me?", "That is a serious thing to say before 10 a.m."],
+"annoyed": ["You already asked me that.", "Are you writing any of this down?", "I have a meeting. I have SEVERAL meetings."],
+"approved": ["Thank you!", "Great. To the desk I go."],
+"breakfast": ["Toast.", "I don't remember. Is that bad?", "A calendar. No. Cereal."],
+"department": ["...Plumbing?"],
+"desk": ["I have a desk at home. Is that the one?"],
+"greet": ["Hi, I have a two o'clock? Dentist?", "Is this the post office?", "I just followed someone through the door."],
+"lunch": ["Whatever's on special."],
+"manager": ["My wife, mostly."],
+"mistaken_riny": ["RINY? I have never been so insulted.", "I am NOT him. He owes me a stapler."],
+"mistaken_staff": ["A visitor pass? I WORK here.", "Staff? Well, technically."],
+"number": ["My what now?", "I can give you my loyalty card number."],
+"recurring_approved": ["You let me in last time. Good times.", "My favourite checker!"],
+"recurring_rejected": ["It's Gary again. Still no dentist?", "The bus drops me here now. I can't explain it."],
+"rejected": ["No worries. Nice building.", "Yeah, I didn't think this was the dentist."],
+"repeat": ["It's still me from before.", "Back again. The doors, you know."],
+"sign": ["Sure, I'll sign.", "My best autograph, coming up."],
+"thumb": ["Press here? Okay.", "Mind the jam on my thumb. Kidding. Mostly."],
+"trick_lie": ["The what? I don't even work here."],
+"trick_truth": ["The what? I don't even work here."],
+"waiting": ["Take your time. Not that much time.", "My legs are filing a complaint.", "I have grown a small beard."]
+}

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/hollow.tres" id="1_hollow"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_hollow"]
+
+[resource]
+script = ExtResource("2_hollow")
+id = "hollow"
+display_name = "The Hollow One"
+role_title = "Not a person"
+first_day = 4
+verdict = "shoot"
+look = {
+"accessory": "",
+"eyes": "dot",
+"glasses": false,
+"hair": "#3a2618",
+"hair_style": "tuft_l",
+"height": 1.0,
+"hollow": true,
+"jacket": "#2b3a6b",
+"mole": "l",
+"shirt": "#f4f4f4",
+"skin": "#eabf9d",
+"tie": "#2f8f4e",
+"tie_pattern": "stripe"
+}
+voice_pitch = 1.0
+personality = "Wearing Winy."
+dialogue = ExtResource("1_hollow")

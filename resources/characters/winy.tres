@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/winy.tres" id="1_3neko"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_khy14"]
+
+[resource]
+script = ExtResource("2_khy14")
+id = "winy"
+display_name = "Winy"
+role_title = "Identity Assurance Associate"
+verdict = "winy"
+look = {
+"accessory": "",
+"eyes": "dot",
+"glasses": false,
+"hair": "#6b4226",
+"hair_style": "tuft_l",
+"height": 1.0,
+"jacket": "#2b3a6b",
+"mole": "l",
+"shirt": "#f4f4f4",
+"skin": "#f2c29a",
+"tie": "#2f8f4e",
+"tie_pattern": "stripe"
+}
+personality = "Sincere, forgetful, easily flustered."
+record = {
+"department": "Identity Assurance",
+"desk": "4B",
+"employee_no": "0043",
+"height": "5'6\"",
+"hired": "2019",
+"lunch": "cheese sandwich",
+"manager": "Mrs. Penn",
+"old_desk": "2A",
+"old_lunch": "egg salad",
+"old_manager": "Mr. Oldham",
+"signature": "loop",
+"thumb": "WHORL"
+}
+rule_text = "The one and only. Thumb WHORL, signature ends in a LOOP."
+dialogue = ExtResource("1_3neko")

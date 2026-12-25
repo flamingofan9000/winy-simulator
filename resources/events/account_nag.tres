@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_oltsi"]
+
+[resource]
+script = ExtResource("1_oltsi")
+id = "account_nag"
+title = "Back Up Your Computer!"
+body = "WinyOS noticed you do not have a Winy Account. Everyone has a Winy Account. Do you not want to be everyone?"
+choices = [{
+"effects": PackedStringArray("rep:1"),
+"label": "Create account",
+"result": "You create the password 'winy'. It is taken. So is 'winy2' through 'winy9000'."
+}, {
+"effects": PackedStringArray(),
+"label": "Remind me forever",
+"result": "WinyOS will remind you forever. It seems pleased."
+}]

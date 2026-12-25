@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/upgrade_definition.gd" id="1_4gadb"]
+
+[resource]
+script = ExtResource("1_4gadb")
+id = "decorations"
+display_name = "Desk Plant and Mug"
+price = 80
+description = "A happier desk. Reputation slowly improves."
+later_bonus = "An extra coffee waits for you."

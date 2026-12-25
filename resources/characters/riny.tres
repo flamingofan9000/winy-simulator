@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/riny.tres" id="1_ahqxn"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_08pc1"]
+
+[resource]
+script = ExtResource("2_08pc1")
+id = "riny"
+display_name = "Riny"
+role_title = "Not an employee"
+verdict = "riny"
+look = {
+"accessory": "",
+"eyes": "sly",
+"glasses": false,
+"hair": "#6b4226",
+"hair_style": "tuft_r",
+"height": 1.0,
+"jacket": "#2b3a6b",
+"mole": "r",
+"shirt": "#f4f4f4",
+"skin": "#f2c29a",
+"tie": "#b0302c",
+"tie_pattern": "stripe"
+}
+voice_pitch = 0.93
+personality = "Smooth, studious, petty."
+record = {
+"department": "WATCH LIST",
+"desk": "none",
+"employee_no": "0431",
+"height": "5'6\"",
+"hired": "never",
+"lunch": "pickle smoothie",
+"manager": "himself",
+"signature": "hook",
+"thumb": "ARCH",
+"watch": true
+}
+rule_text = "BANNED. Thumb ARCH, signature ends in a HOOK. Forges things."
+dialogue = ExtResource("1_ahqxn")

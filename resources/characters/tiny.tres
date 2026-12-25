@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/tiny.tres" id="1_mb0rn"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_d86t6"]
+
+[resource]
+script = ExtResource("2_d86t6")
+id = "tiny"
+display_name = "Tiny"
+role_title = "Mailroom"
+first_day = 4
+verdict = "staff"
+look = {
+"accessory": "",
+"eyes": "dot",
+"glasses": false,
+"hair": "#6b4226",
+"hair_style": "flat",
+"height": 0.45,
+"jacket": "#2b3a6b",
+"mole": "",
+"shirt": "#f4f4f4",
+"skin": "#f2c29a",
+"tie": "#d9822b",
+"tie_pattern": "plain"
+}
+voice_pitch = 1.7
+personality = "Enormous confidence in a small body."
+record = {
+"department": "Mailroom",
+"desk": "the shoebox",
+"employee_no": "0007",
+"height": "0'11\"",
+"hired": "2019",
+"lunch": "one crouton",
+"manager": "Mrs. Penn",
+"signature": "micro",
+"thumb": "TINY LOOP"
+}
+rule_text = "Registered staff. Thumb must read TINY LOOP."
+dialogue = ExtResource("1_mb0rn")

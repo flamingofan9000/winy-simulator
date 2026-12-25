@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/winy_11.tres" id="1_hhkme"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_vkeqg"]
+
+[resource]
+script = ExtResource("2_vkeqg")
+id = "winy_11"
+display_name = "Winy 11"
+role_title = "Modern Systems"
+first_day = 7
+verdict = "staff"
+look = {
+"accessory": "",
+"eyes": "big",
+"glasses": false,
+"hair": "#6b4226",
+"hair_style": "parted",
+"height": 1.0,
+"jacket": "#39507d",
+"mole": "",
+"shirt": "#f4f4f4",
+"skin": "#f2c29a",
+"tie": "#5aa9e6",
+"tie_pattern": "dot"
+}
+voice_pitch = 1.08
+personality = "Rounded corners. Very demanding requirements."
+record = {
+"department": "Modern Systems",
+"desk": "11C",
+"employee_no": "0011",
+"height": "5'6\"",
+"hired": "2019",
+"lunch": "salad, centred",
+"manager": "Mrs. Penn",
+"signature": "rounded",
+"thumb": "ROUNDED"
+}
+requirement = "tpm"
+rule_text = "Staff. Thumb ROUNDED. Must present a TPM 2.0 chip."
+dialogue = ExtResource("1_hhkme")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_25y3c"]
+
+[resource]
+script = ExtResource("1_25y3c")
+id = "db_swap"
+title = "Database Hiccup"
+rarity = "uncommon"
+min_day = 4
+body = "Two employee records have traded places. The affected records show a red SYNC ERROR until restored."
+choices = [{
+"effects": PackedStringArray("db_swap"),
+"label": "I'll fix it in the database",
+"result": "Open the database and press RESTORE on the red record."
+}]

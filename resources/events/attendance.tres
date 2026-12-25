@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_ygt5s"]
+
+[resource]
+script = ExtResource("1_ygt5s")
+id = "attendance"
+title = "Attendance Error"
+min_day = 2
+body = "The attendance system has marked every employee absent, including you, including right now."
+choices = [{
+"effects": PackedStringArray("money:25"),
+"label": "Fix the records",
+"result": "You mark 312 people present, one at a time. Payroll is grateful."
+}, {
+"effects": PackedStringArray("money:-10", "flag:absences"),
+"label": "Embrace absence",
+"result": "Nobody is here. It is very peaceful. Payroll disagrees."
+}]

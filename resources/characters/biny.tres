@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/biny.tres" id="1_03x21"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_hp7jw"]
+
+[resource]
+script = ExtResource("2_hp7jw")
+id = "biny"
+display_name = "Biny"
+role_title = "Accountant"
+first_day = 5
+verdict = "staff"
+look = {
+"accessory": "",
+"eyes": "dot",
+"glasses": true,
+"hair": "#1d1d22",
+"hair_style": "parted",
+"height": 1.0,
+"jacket": "#4a4f58",
+"mole": "",
+"shirt": "#dfe8f4",
+"skin": "#f2c29a",
+"tie": "#6c3fa0",
+"tie_pattern": "check"
+}
+voice_pitch = 1.15
+personality = "Literal. Thinks in ones and zeroes."
+record = {
+"binary": "10110",
+"department": "Accounting",
+"desk": "B1",
+"employee_no": "0022",
+"height": "5'6\"",
+"hired": "2019",
+"lunch": "two bytes of toast",
+"manager": "Mr. Abacus",
+"signature": "blocks",
+"thumb": "DOT GRID"
+}
+requirement = "binary"
+rule_text = "Staff. Thumb DOT GRID. Badge binary must equal employee number (16+4+2 = 22)."
+dialogue = ExtResource("1_03x21")

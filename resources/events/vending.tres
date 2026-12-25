@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_vnxii"]
+
+[resource]
+script = ExtResource("1_vnxii")
+id = "vending"
+title = "Vending Machine Incident"
+min_day = 3
+body = "The vending machine is dispensing other vending machines, only smaller."
+choices = [{
+"effects": PackedStringArray("rep:1"),
+"label": "Take one",
+"result": "You now own a very small vending machine. It contains nothing."
+}, {
+"effects": PackedStringArray("money:10"),
+"label": "Report it",
+"result": "Facilities thanks you and eats the evidence."
+}]

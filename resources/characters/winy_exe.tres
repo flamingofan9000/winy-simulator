@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/winy_exe.tres" id="1_vqv3m"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_bdt1y"]
+
+[resource]
+script = ExtResource("2_bdt1y")
+id = "winy_exe"
+display_name = "Winy.exe"
+role_title = "Executable"
+first_day = 5
+verdict = "staff"
+look = {
+"accessory": "scanlines",
+"eyes": "square",
+"glasses": false,
+"hair": "#1f7a5a",
+"hair_style": "tuft_l",
+"height": 1.0,
+"jacket": "#2b3a6b",
+"mole": "",
+"shirt": "#f4f4f4",
+"skin": "#a9e8c8",
+"tie": "#00c2a8",
+"tie_pattern": "stripe"
+}
+voice_pitch = 1.35
+personality = "Polite software that wants to run."
+record = {
+"department": "Downloads folder",
+"desk": "C:\\",
+"employee_no": "0.0.1",
+"height": "5'6\"",
+"hired": "2019",
+"lunch": "RAM",
+"manager": "Task Manager",
+"signature": "cursor",
+"thumb": "404"
+}
+requirement = "permit"
+rule_text = "Software. Thumb reads 404. Admit ONLY with an IT Install Permit, otherwise reject."
+dialogue = ExtResource("1_vqv3m")

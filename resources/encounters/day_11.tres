@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_pp1lf"]
+
+[resource]
+script = ExtResource("1_pp1lf")
+day = 11
+title = "Unread Mail"
+memo = "IT believes someone is deliberately editing the verification system.
+
+If you find anything odd in the computer, it is probably worth a look."
+visitors = 7
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("winy_11", "unregistered_winy", "tiny")
+riny_ratio = 0.45
+corruption = 3
+event_chance = 0.45
+two_booths = true
+announcements = PackedStringArray("The Recycle Bin is full of things nobody threw away.", "Lost: one original registry. Sentimental value.")
+tutorial = PackedStringArray()

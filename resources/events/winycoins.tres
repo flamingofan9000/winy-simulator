@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_yun6f"]
+
+[resource]
+script = ExtResource("1_yun6f")
+id = "winycoins"
+title = "Payment Offer"
+rarity = "uncommon"
+min_day = 2
+body = "A visitor at the window wants to pay a 'small verification fee' of 40 WinyCoins. WinyCoins have no known value or appearance."
+choices = [{
+"effects": PackedStringArray("money:40", "flag:winycoin_audit"),
+"label": "Accept the coins",
+"result": "You pocket them. Somewhere, an auditor wakes up."
+}, {
+"effects": PackedStringArray("rep:4"),
+"label": "Refuse politely",
+"result": "The visitor looks relieved, as if this was a test. It was."
+}]

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_i1wt3"]
+
+[resource]
+script = ExtResource("1_i1wt3")
+id = "scanner_os"
+title = "Scanner Report"
+min_day = 2
+body = "The scanner reports: 'Operating system: Winy 7. Also Winy 10. Also soup.'"
+choices = [{
+"effects": PackedStringArray("money:-5"),
+"label": "Recalibrate",
+"result": "The scanner now says Winy 11. It is lying with more confidence."
+}, {
+"effects": PackedStringArray("rep:1"),
+"label": "Believe it",
+"result": "You write 'soup' in the log. Management finds this thorough."
+}]

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_fqo4a"]
+
+[resource]
+script = ExtResource("1_fqo4a")
+id = "other_you"
+title = "Security Still"
+rarity = "rare"
+min_day = 7
+body = "Security sends a camera still. It shows the verification desk. Someone who looks exactly like you is sitting at it. You are standing up in the picture."
+choices = [{
+"effects": PackedStringArray("flag:other_you"),
+"label": "Check the cameras",
+"result": "The next time you open the cameras, you might see yourself."
+}, {
+"effects": PackedStringArray("rep:-1"),
+"label": "Delete the picture",
+"result": "You delete it. It is still on your desktop."
+}]

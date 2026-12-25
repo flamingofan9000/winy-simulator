@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_l4ldu"]
+
+[resource]
+script = ExtResource("1_l4ldu")
+id = "buggy_update"
+title = "Critical Update"
+rarity = "uncommon"
+min_day = 4
+body = "Update KB-WINY-404 fixes one bug and introduces fourteen. Install now?"
+choices = [{
+"effects": PackedStringArray("ui_break"),
+"label": "Install",
+"result": "The buttons have moved. One of them is shy. Run System Update to roll back."
+}, {
+"effects": PackedStringArray("flag:postponed_update"),
+"label": "Postpone",
+"result": "The update sulks in the background."
+}]

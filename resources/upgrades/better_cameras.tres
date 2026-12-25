@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/upgrade_definition.gd" id="1_wikdw"]
+
+[resource]
+script = ExtResource("1_wikdw")
+id = "better_cameras"
+display_name = "Better Security Cameras"
+price = 200
+description = "Sharper camera feeds that bracket anything unusual."
+later_bonus = "The building map shows where he is."

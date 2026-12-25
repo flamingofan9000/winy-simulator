@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_06f4l"]
+
+[resource]
+script = ExtResource("1_06f4l")
+day = 3
+title = "Sign Here"
+memo = "The SIGNATURE PAD has arrived. Ask visitors to sign, then compare with the record.
+
+Also: some people simply wander in. Be kind. Stamp REJECT."
+visitors = 5
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("gary")
+riny_ratio = 0.4
+announcements = PackedStringArray("Whoever keeps leaving the side door open: thank you, it\'s very airy.", "Casual Friday is now Formal Wednesday.")
+tutorial = PackedStringArray("New: the SIGNATURE PAD. Winy\'s tail loops. Riny\'s tail hooks.", "Guests who are in no database at all get REJECT.")

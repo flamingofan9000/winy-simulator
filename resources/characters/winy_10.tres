@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/winy_10.tres" id="1_mqwev"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_2a21t"]
+
+[resource]
+script = ExtResource("2_2a21t")
+id = "winy_10"
+display_name = "Winy 10"
+role_title = "Legacy Systems"
+first_day = 6
+verdict = "staff"
+look = {
+"accessory": "",
+"eyes": "dot",
+"glasses": true,
+"hair": "#6b4226",
+"hair_style": "flat",
+"height": 1.0,
+"jacket": "#2b3a6b",
+"mole": "",
+"shirt": "#cfe0f5",
+"skin": "#f2c29a",
+"tie": "#2774d9",
+"tie_pattern": "plain"
+}
+voice_pitch = 0.9
+personality = "Reliable. Being retired against their will."
+record = {
+"department": "Legacy Systems",
+"desk": "10A",
+"employee_no": "0010",
+"height": "5'6\"",
+"hired": "2019",
+"lunch": "meatloaf",
+"manager": "Mr. Oldham",
+"signature": "serif",
+"thumb": "CLASSIC"
+}
+requirement = "sticker"
+rule_text = "Staff. Thumb CLASSIC. Support has ended: needs an Extended Support sticker."
+dialogue = ExtResource("1_mqwev")

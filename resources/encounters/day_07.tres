@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_udnb3"]
+
+[resource]
+script = ExtResource("1_udnb3")
+day = 7
+title = "Disguises"
+memo = "Expect borrowed clothes. A tie proves nothing. A mole can be drawn.
+
+Look closely. Use what cannot be borrowed."
+visitors = 6
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("winy_11", "unregistered_winy")
+riny_ratio = 0.5
+corruption = 2
+event_chance = 0.35
+announcements = PackedStringArray("Camera 4 has been rebooted. Camera 4 has asked us not to.", "If you see yourself in the hallway, please wave.")
+tutorial = PackedStringArray()

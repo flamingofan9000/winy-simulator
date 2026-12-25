@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_4kwxr"]
+
+[resource]
+script = ExtResource("1_4kwxr")
+id = "riny_email"
+title = "Mail: You Have Won A Desk"
+rarity = "uncommon"
+min_day = 5
+body = "From: hr@wiriny-company.biz
+'Click here to confirm which checks you use to catch impostors. Win a desk!'"
+choices = [{
+"effects": PackedStringArray("flag:riny_knows", "learn:3"),
+"label": "Click the link",
+"result": "You fill in the survey. Someone, somewhere, takes notes."
+}, {
+"effects": PackedStringArray("rep:5", "money:10"),
+"label": "Report as phishing",
+"result": "IT praises you. IT has never praised anyone."
+}]

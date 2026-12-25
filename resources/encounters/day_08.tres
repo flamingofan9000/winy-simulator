@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_7huh0"]
+
+[resource]
+script = ExtResource("1_7huh0")
+day = 8
+title = "Corrupted Records"
+memo = "Some database fields may be damaged. Damaged records show a red SYNC ERROR and a RESTORE button.
+
+Do not trust a record with a red banner."
+visitors = 7
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("refurbished_winy", "gary")
+riny_ratio = 0.45
+corruption = 2
+event_chance = 0.4
+announcements = PackedStringArray("The database is fine. The database says it is fine.", "Who is editing the records at 3 a.m.?")
+tutorial = PackedStringArray()

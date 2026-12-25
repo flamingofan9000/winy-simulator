@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_ew0f6"]
+
+[resource]
+script = ExtResource("1_ew0f6")
+id = "fire_drill"
+title = "Fire Drill"
+rarity = "uncommon"
+min_day = 3
+body = "A fire drill. There is no fire. There is barely a drill."
+choices = [{
+"effects": PackedStringArray("rep:2"),
+"label": "Evacuate",
+"result": "You stand outside for a bit. A tie is visible in an upstairs window."
+}, {
+"effects": PackedStringArray("money:15", "rep:-3"),
+"label": "Keep working",
+"result": "Your dedication is noted, and also your poor safety."
+}]

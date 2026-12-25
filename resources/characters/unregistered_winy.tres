@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/unregistered_winy.tres" id="1_y1nbt"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_bg46r"]
+
+[resource]
+script = ExtResource("2_bg46r")
+id = "unregistered_winy"
+display_name = "Unregistered Winy"
+role_title = "Trial version"
+first_day = 7
+look = {
+"accessory": "watermark",
+"eyes": "dot",
+"glasses": false,
+"hair": "#8a8a8a",
+"hair_style": "tuft_l",
+"height": 1.0,
+"jacket": "#6b6b6b",
+"mole": "l",
+"shirt": "#f4f4f4",
+"skin": "#f2c29a",
+"tie": "#9a9a9a",
+"tie_pattern": "plain"
+}
+voice_pitch = 1.05
+personality = "Hopeful and unactivated."
+rule_text = "No record exists. Reject, gently."
+dialogue = ExtResource("1_y1nbt")

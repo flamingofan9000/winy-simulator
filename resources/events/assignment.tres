@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_3r2lp"]
+
+[resource]
+script = ExtResource("1_3r2lp")
+id = "assignment"
+title = "Late Assignment"
+min_day = 2
+body = "An employee submits 'Feelings About Staplers (final_FINAL_v3)'. It is six days late."
+choices = [{
+"effects": PackedStringArray("rep:2", "money:-5"),
+"label": "Accept it",
+"result": "You accept it. Word spreads that deadlines are decorative."
+}, {
+"effects": PackedStringArray("money:10", "rep:-2"),
+"label": "Reject it",
+"result": "You reject it. The stapler feelings go unheard."
+}]

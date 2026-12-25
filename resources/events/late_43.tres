@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EventDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/event_definition.gd" id="1_ygb5j"]
+
+[resource]
+script = ExtResource("1_ygb5j")
+id = "late_43"
+title = "43 Days Late"
+rarity = "rare"
+min_day = 5
+body = "A visitor shuffles in: 'Sorry, traffic.' Their appointment was 43 days ago. They are holding a very old sandwich."
+choices = [{
+"effects": PackedStringArray("money:43", "flag:saw_43"),
+"label": "Log them in as late",
+"result": "HR frames the entry. It's a record."
+}, {
+"effects": PackedStringArray("rep:3"),
+"label": "Ask them to reschedule",
+"result": "They reschedule for 43 days ago."
+}]

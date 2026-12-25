@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CharacterDefinition" format=3]
+
+[ext_resource type="Resource" path="res://resources/dialogue/refurbished_winy.tres" id="1_vhvin"]
+[ext_resource type="Script" path="res://scripts/verification/character_definition.gd" id="2_66b8c"]
+
+[resource]
+script = ExtResource("2_66b8c")
+id = "refurbished_winy"
+display_name = "Refurbished Winy"
+role_title = "Certified pre-owned"
+first_day = 8
+verdict = "staff"
+look = {
+"accessory": "bandage_r",
+"eyes": "dot",
+"glasses": false,
+"hair": "#6b4226",
+"hair_style": "tuft_l",
+"height": 1.0,
+"jacket": "#2b3a6b",
+"mole": "l",
+"shirt": "#f4f4f4",
+"skin": "#f2c29a",
+"tie": "#3b7fb0",
+"tie_pattern": "check"
+}
+voice_pitch = 0.97
+personality = "Has been through things. Mostly a repair centre."
+record = {
+"cert": "RF-2209",
+"department": "Returns",
+"desk": "4B (shared)",
+"employee_no": "0043-R",
+"height": "5'6\"",
+"hired": "2019",
+"lunch": "soup",
+"manager": "Mrs. Penn",
+"signature": "stitched",
+"thumb": "PATCHWORK"
+}
+requirement = "cert"
+rule_text = "Staff. Thumb PATCHWORK. Needs a refurbishment certificate with the matching serial."
+dialogue = ExtResource("1_vhvin")

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogueSet" format=3]
+
+[ext_resource type="Script" path="res://scripts/verification/dialogue_set.gd" id="1_ookk1"]
+
+[resource]
+script = ExtResource("1_ookk1")
+lines = {
+"accused": ["Riny? Never heard of him. Sounds handsome.", "Accusations! In this economy!"],
+"annoyed": ["Ask again. I dare you. In a Winy way.", "Is this how you treat Winy? Because I am him.", "You are very suspicious for someone with such a small desk."],
+"approved": ["Excellent. EXCELLENT. I mean, thanks, pal.", "You won't regret this. Probably."],
+"breakfast": ["Toast.", "I don't remember. Is that bad?", "A calendar. No. Cereal."],
+"department": ["{department}.", "I'm in {department}."],
+"desk": ["Desk {desk}.", "I sit at {desk}."],
+"greet": ["Hi! It's me. Winy. Definitely the normal one.", "Good morning, colleague whom I respect a normal amount.", "Winy here. W, I, N, Y. See? I can spell it."],
+"lunch": ["{lunch}. Obviously.", "I always bring {lunch}."],
+"manager": ["My manager is {manager}.", "{manager}. Lovely person."],
+"mistaken_riny": ["Heh. Good eye.", "...Who told you?"],
+"mistaken_staff": ["A visitor pass? I WORK here.", "Staff? Well, technically."],
+"number": ["Employee number {employee_no}.", "It's {employee_no}. I think."],
+"recurring_approved": ["You let me in last time. Good times.", "My favourite checker!"],
+"recurring_rejected": ["You turned me away last time. I remember.", "Please be nicer than yesterday."],
+"rejected": ["I will remember your face. It's an easy one.", "This isn't over. I have other ties."],
+"repeat": ["It's still me from before.", "Back again. The doors, you know."],
+"sign": ["Sure, I'll sign.", "My best autograph, coming up."],
+"thumb": ["Press here? Okay.", "Mind the jam on my thumb. Kidding. Mostly."],
+"trick_lie": ["Oh yes, the {event}. Wonderful. I loved it.", "The {event}! I still have the t-shirt."],
+"trick_truth": ["What {event}? We never had that.", "I don't think that happened."],
+"waiting": ["Take your time. Not that much time.", "My legs are filing a complaint.", "I have grown a small beard."]
+}

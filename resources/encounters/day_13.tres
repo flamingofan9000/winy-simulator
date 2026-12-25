@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_a82b4"]
+
+[resource]
+script = ExtResource("1_a82b4")
+day = 13
+title = "The Takeover"
+memo = "Riny Company Ltd. is pleased to have you. Winy Company Ltd. apologises for that sentence.
+
+Ignore the previous sentence. Obey the previous memo. There was no previous memo."
+visitors = 8
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("riny_pro", "riny_pro", "biny")
+riny_ratio = 0.55
+corruption = 4
+event_chance = 0.55
+two_booths = true
+announcements = PackedStringArray("Welcome to Riny Company. Correction: welcome.", "Several desks are now unoccupied. Please do not count them.")
+tutorial = PackedStringArray()

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DayDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounters/day_definition.gd" id="1_j4att"]
+
+[resource]
+script = ExtResource("1_j4att")
+day = 12
+title = "Who Changed This?"
+memo = "Three settings changed overnight. None of us changed them.
+
+The sender of yesterday's email has not been found. The email was sent from inside the building."
+visitors = 8
+features = PackedStringArray("card", "database", "face", "questions", "belongings", "thumb", "signature", "history", "photo")
+guests = PackedStringArray("refurbished_winy", "winy_enterprise", "riny_pro")
+riny_ratio = 0.45
+corruption = 3
+event_chance = 0.5
+two_booths = true
+announcements = PackedStringArray("Attendance is now recorded by vibes.", "Would the person in the server room please identify himself.")
+tutorial = PackedStringArray()
