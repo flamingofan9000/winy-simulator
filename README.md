@@ -4,6 +4,8 @@ A Godot 4.7 game (GDScript, Compatibility renderer). You verify identities at Wi
 
 ## Play
 
+Run `WinySimulator-<version>-Setup.exe` from [Releases](https://github.com/flamingofan9000/winy-simulator/releases/latest), or use the zip:
+
 1. Download `WinySimulator-<version>-Windows.zip` from [Releases](https://github.com/flamingofan9000/winy-simulator/releases/latest).
 2. Extract the whole zip.
 3. Double-click `WinySimulator.exe`. Keep `WinySimulator.pck` beside it.
@@ -16,7 +18,7 @@ Off unless you turn it on (main menu > Auto-update). It checks this repository's
 
 To publish an update: raise `config/version` in `project.godot`, export the pack, and make a release tagged `v<version>` with `WinySimulator.pck` attached.
 
-## Classic and Immersive (2.0)
+## Classic and Immersive
 
 The game asks which way to play when it starts. Both use the same rules, visitors, money, story, endings and save file, so you can switch between days.
 
@@ -42,7 +44,7 @@ To change your mind: Settings > Game > Presentation, or `Switch to Classic mode`
 
 Keys, volumes, FOV, mouse sensitivity, render resolution, difficulty and accessibility options are in Settings.
 
-## Multiplayer (1.1)
+## Multiplayer
 
 Main menu > **Multiplayer**. Two to four players; the host's game decides everything. Everyone needs the same version.
 

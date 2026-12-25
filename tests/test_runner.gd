@@ -444,6 +444,34 @@ func test_update() -> void:
 	check(not Updater.enabled() and menu.overlay == null, "and it can be turned off again")
 
 
+## WinyOS windows drag to any size, and the at-the-window app keeps up.
+func _check_windows(office: Node) -> void:
+	var desktop: WinyDesktop = office.desktop
+	var window: WinyWindow = desktop.open_app("window")
+	await _frames(3)
+	check(window != null and window.content.find_child("*", true, false) != null, "At the Window opens")
+	var start: Rect2 = Rect2(window.position, window.size)
+	var host: Vector2 = (window.get_parent() as Control).size
+	check(window.edge_at(window.size - Vector2(3, 3)) == Vector2i(1, 1) and window.edge_at(Vector2(2, 60)) == Vector2i(-1, 0), "the corner and sides can be taken hold of")
+	check(window.edge_at(window.size * 0.5) == Vector2i.ZERO, "the middle cannot")
+	window.resize_by(Vector2i(1, 1), Vector2(-2000, -2000), start)
+	await _frames(2)
+	check(window.size.x >= 180.0 and window.size.y >= 120.0 and window.size.x < start.size.x, "it shrinks, but not to nothing (%s)" % str(window.size))
+	window.resize_by(Vector2i(1, 1), Vector2(2000, 2000), start)
+	await _frames(2)
+	check(is_equal_approx(window.end_position().x, host.x) and is_equal_approx(window.end_position().y, host.y), "and grows no further than the screen")
+	var right: float = window.position.x + window.size.x
+	window.resize_by(Vector2i(-1, 0), Vector2(-2000, 0), Rect2(window.position, window.size))
+	check(window.position.x >= -0.5 and is_equal_approx(window.position.x + window.size.x, right), "dragging the left side leaves the right where it was")
+	WinyWindow.remembered["window"] = Vector2(300, 220)
+	desktop.windows.close("window")
+	window = desktop.open_app("window")
+	await _frames(2)
+	check(window.size.is_equal_approx(Vector2(300, 220).max(window.get_combined_minimum_size())), "it reopens at the size it was left")
+	WinyWindow.remembered.clear()
+	desktop.windows.close("window")
+
+
 func test_office() -> void:
 	_fresh_campaign(1, 1)
 	var office: Node = await _open(GameManager.OFFICE_SCENE)
@@ -526,6 +554,7 @@ func test_desktop() -> void:
 	await _frames(2)
 	office.end_tutorial()
 	var desktop: WinyDesktop = office.desktop
+	await _check_windows(office)
 	for id: String in WinyDesktop.APPS:
 		var window: WinyWindow = desktop.open_app(id)
 		await _frames(2)

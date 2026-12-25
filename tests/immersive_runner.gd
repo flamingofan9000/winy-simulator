@@ -458,7 +458,7 @@ func test_desk() -> void:
 		var icon: Control = office.desktop.find_child(str(WinyDesktop.APPS[app][0]).validate_node_name(), true, false)
 		if not check(icon != null, "the %s icon is on the monitor" % app):
 			continue
-		await _click(booth._screen_holder.position + icon.get_global_rect().get_center())
+		await _click(booth.screen_point(icon.get_global_rect().get_center()))
 		check(office.desktop.windows.window(app) != null, "clicking %s on the monitor opens it" % app)
 		if app != "calculator":
 			office.desktop.windows.close(app)
@@ -466,7 +466,7 @@ func test_desk() -> void:
 	var key: Control = office.desktop.find_child("Key_0", true, false)
 	if check(key != null, "the calculator has keys on the monitor"):
 		var display: Array = office.desktop.windows.window("calculator").find_children("*", "Label", true, false).map(func(label: Node) -> String: return (label as Label).text)
-		await _click(booth._screen_holder.position + key.get_global_rect().get_center())
+		await _click(booth.screen_point(key.get_global_rect().get_center()))
 		var after: Array = office.desktop.windows.window("calculator").find_children("*", "Label", true, false).map(func(label: Node) -> String: return (label as Label).text)
 		check(after != display, "a calculator key on the monitor types (%s to %s)" % [str(display), str(after)])
 	for app: String in WinyDesktop.APPS:

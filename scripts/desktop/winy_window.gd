@@ -12,6 +12,16 @@ var content: Control
 var maximized: bool = false
 var paper: bool = false
 
+## How far in from the edge the pointer can take hold of it, and of a corner.
+const EDGE: float = 6.0
+const CORNER: float = 16.0
+## The size each window was last left at, so it opens that way again.
+static var remembered: Dictionary = {}
+
+var _sizing: Vector2i = Vector2i.ZERO
+var _sizing_from: Rect2
+var _sizing_grab: Vector2
+
 var _title_bar: PanelContainer
 var _title_label: Label
 var _restore: Rect2
@@ -27,7 +37,7 @@ func setup(id: String, title: String, body: Control, rect: Rect2, options: Dicti
 	content = body
 	paper = bool(options.get("paper", false))
 	var frame_color: Color = Color("#d8c8a0") if paper else UIKit.CHROME
-	add_theme_stylebox_override("panel", UIKit.box(frame_color, UIKit.INK, 2, 3))
+	add_theme_stylebox_override("panel", UIKit.box(frame_color, UIKit.INK, 2, int(EDGE)))
 	var column: VBoxContainer = UIKit.vbox(2)
 	add_child(column)
 	_title_bar = PanelContainer.new()
@@ -96,8 +106,79 @@ func toggle_maximize() -> void:
 		position = Vector2.ZERO
 		size = host.size
 	maximized = not maximized
+	queue_redraw()
 	move_to_front()
 	state_changed.emit(self)
+
+
+## Which edges are under the pointer: x is -1 left or 1 right, y is 1 bottom.
+## The top edge is the title bar, which moves the window instead.
+func edge_at(at: Vector2) -> Vector2i:
+	if maximized:
+		return Vector2i.ZERO
+	var near_x: float = CORNER if at.y > size.y - CORNER else EDGE
+	var near_y: float = CORNER if at.x > size.x - CORNER or at.x < CORNER else EDGE
+	var edge: Vector2i = Vector2i.ZERO
+	if at.x <= near_x:
+		edge.x = -1
+	elif at.x >= size.x - near_x:
+		edge.x = 1
+	if at.y >= size.y - near_y:
+		edge.y = 1
+	return edge
+
+
+func _get_cursor_shape(at: Vector2 = Vector2.ZERO) -> CursorShape:
+	var edge: Vector2i = _sizing if _sizing != Vector2i.ZERO else edge_at(at)
+	if edge.x != 0 and edge.y != 0:
+		return CURSOR_FDIAGSIZE if edge.x > 0 else CURSOR_BDIAGSIZE
+	if edge.x != 0:
+		return CURSOR_HSIZE
+	return CURSOR_VSIZE if edge.y != 0 else CURSOR_ARROW
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			move_to_front()
+			_sizing = edge_at(event.position)
+			_sizing_from = Rect2(position, size)
+			_sizing_grab = get_parent().get_local_mouse_position()
+		elif _sizing != Vector2i.ZERO:
+			_sizing = Vector2i.ZERO
+			remembered[app_id] = size
+			state_changed.emit(self)
+	elif event is InputEventMouseMotion and _sizing != Vector2i.ZERO:
+		resize_by(_sizing, get_parent().get_local_mouse_position() - _sizing_grab, _sizing_from)
+
+
+## Drags the given edges of `from` by `moved`, keeping the others where they are,
+## never smaller than the contents need nor larger than the screen.
+func resize_by(edge: Vector2i, moved: Vector2, from: Rect2) -> void:
+	var host: Control = get_parent() as Control
+	var smallest: Vector2 = get_combined_minimum_size().max(Vector2(180, 120))
+	var wanted: Vector2 = from.size
+	if edge.x != 0:
+		var room: float = from.end.x if edge.x < 0 else host.size.x - from.position.x
+		wanted.x = clampf(from.size.x + moved.x * edge.x, smallest.x, maxf(smallest.x, room))
+	if edge.y != 0:
+		wanted.y = clampf(from.size.y + moved.y, smallest.y, maxf(smallest.y, host.size.y - from.position.y))
+	size = wanted
+	if edge.x < 0:
+		position.x = from.end.x - size.x
+
+
+## Three notches in the corner that can be dragged.
+func _draw() -> void:
+	if maximized:
+		return
+	for i: int in 3:
+		var reach: float = 4.0 + i * 4.0
+		draw_line(Vector2(size.x - reach, size.y - 1), Vector2(size.x - 1, size.y - reach), UIKit.INK, 1.0)
+
+
+func end_position() -> Vector2:
+	return position + size
 
 
 ## Keeps the title bar reachable inside the host area.

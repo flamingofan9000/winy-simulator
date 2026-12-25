@@ -11,7 +11,10 @@ signal attention_needed
 const SEAT_OFFSET: Vector3 = Vector3(-1.05, 1.42, 0.0)
 const STAND_X: float = 1.9
 const DOOR_X: float = 7.4
-const SCREEN_SIZE: Vector2i = Vector2i(558, 500)
+## Where WinyOS is shown while the computer is in use, and how much bigger than
+## life. The second monitor upgrade can trade the size for room.
+const DISPLAY: Rect2 = Rect2(10, 34, 940, 504)
+const ZOOM: float = 1.3
 const PIXEL: float = 0.027
 const STAMP_COLORS: Dictionary = {"winy": "#2f8f4e", "riny": "#b0302c", "staff": "#2b5fb0", "reject": "#565b66"}
 
@@ -24,6 +27,7 @@ var desk: Vector3 = Vector3.ZERO
 var seated: bool = false
 var on_break: bool = false
 var computer_open: bool = false
+var _roomy: bool = false
 var shift_over: bool = false
 var hovered: String = ""
 var monitor_on: bool = true
@@ -154,9 +158,9 @@ func _build_overlay() -> void:
 	_leave_computer.visible = false
 	add_child(_leave_computer)
 	if GameManager.has_upgrade("monitor_space"):
-		_widen = UIKit.button("Wider screen", toggle_wide, Vector2(180, 24), 12)
+		_widen = UIKit.button("More room", toggle_wide, Vector2(120, 24), 12)
 		_widen.name = "Widen"
-		_widen.position = Vector2(770, 74)
+		_widen.position = Vector2(586, 4)
 		_widen.visible = false
 		add_child(_widen)
 
@@ -326,23 +330,23 @@ func _build_monitor() -> void:
 	var desktop: WinyDesktop = office.desktop
 	_frame = Panel.new()
 	_frame.add_theme_stylebox_override("panel", UIKit.box(Color("#b8b2a0"), UIKit.INK, 3, 0))
-	UIKit.place(_frame, Rect2(189, 28, 582, 512))
+	UIKit.place(_frame, DISPLAY.grow(6))
 	_frame.visible = false
 	_screen_holder = SubViewportContainer.new()
-	_screen_holder.stretch = true
-	_screen_holder.position = Vector2(-3000, 34)
-	_screen_holder.size = Vector2(SCREEN_SIZE)
+	_screen_holder.position = Vector2(-3000, DISPLAY.position.y)
 	_screen_view = SubViewport.new()
 	_screen_view.gui_embed_subwindows = true
 	_screen_view.gui_disable_input = true
 	_screen_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_screen_view.size_2d_override_stretch = true
 	_screen_holder.add_child(_screen_view)
 	desktop.get_parent().remove_child(desktop)
 	_screen_view.add_child(desktop)
 	desktop.theme = get_tree().root.theme
 	desktop.position = Vector2.ZERO
-	desktop.size = Vector2(SCREEN_SIZE)
 	desktop.notified.connect(_toast)
+	_layout_screen()
+	get_viewport().size_changed.connect(_layout_screen)
 
 	# A chunky CRT on the desk, turned a little toward the chair.
 	var monitor: Node3D = Node3D.new()
@@ -350,17 +354,17 @@ func _build_monitor() -> void:
 	monitor.rotation.y = 0.45
 	_root.add_child(monitor)
 	_box(Vector3(0.08, 0.04, 0), Vector3(0.3, 0.08, 0.34), "#a39d8b", monitor)
-	_box(Vector3(0.14, 0.4, 0), Vector3(0.36, 0.6, 0.72), "#b8b2a0", monitor)
-	_box(Vector3(-0.05, 0.4, 0), Vector3(0.04, 0.62, 0.74), "#c9c3b0", monitor)
+	_box(Vector3(0.14, 0.34, 0), Vector3(0.36, 0.45, 0.74), "#b8b2a0", monitor)
+	_box(Vector3(-0.05, 0.34, 0), Vector3(0.04, 0.47, 0.76), "#c9c3b0", monitor)
 	var screen: MeshInstance3D = MeshInstance3D.new()
 	var quad: QuadMesh = QuadMesh.new()
-	quad.size = Vector2(0.62, 0.555)
+	quad.size = Vector2(0.68, 0.365)
 	screen.mesh = quad
 	_screen_material = _material("#ffffff")
 	_screen_material.albedo_texture = _screen_view.get_texture()
 	_screen_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	screen.material_override = _screen_material
-	screen.position = Vector3(-0.074, 0.42, 0)
+	screen.position = Vector3(-0.074, 0.36, 0)
 	screen.rotation.y = -PI / 2
 	monitor.add_child(screen)
 	_box(Vector3(-0.07, 0.11, 0.26), Vector3(0.02, 0.04, 0.05), "#2f8f4e", monitor)
@@ -368,7 +372,7 @@ func _build_monitor() -> void:
 	_box(_at(-0.08, -0.86, 0.033), Vector3(0.13, 0.008, 0.4), "#7d7768", null, 0.25)
 	_box(_at(-0.14, -0.54, 0.02), Vector3(0.11, 0.035, 0.07), "#c9c3b0")
 
-	_target("computer", "Computer: use WinyOS (%s)" % SettingsManager.binding_label("desk_computer"), _at(0.3, -0.98, 0.46), Vector3(0.42, 0.5, 0.78), open_computer).nodes = [keyboard]
+	_target("computer", "Computer: use WinyOS (%s)" % SettingsManager.binding_label("desk_computer"), _at(0.3, -0.98, 0.4), Vector3(0.42, 0.42, 0.78), open_computer).nodes = [keyboard]
 	_target("power", "Monitor power button", _at(0.3, -0.72, 0.11), Vector3(0.14, 0.1, 0.12), toggle_power)
 
 
@@ -388,6 +392,7 @@ func open_computer() -> void:
 	if not monitor_on:
 		toggle_power()
 	computer_open = true
+	_toasts.visible = false
 	_frame.visible = true
 	_tooltip.visible = false
 	_leave_computer.visible = true
@@ -403,6 +408,7 @@ func close_computer() -> void:
 	if not computer_open:
 		return
 	computer_open = false
+	_toasts.visible = true
 	_frame.visible = false
 	_leave_computer.visible = false
 	if _widen != null:
@@ -412,17 +418,29 @@ func close_computer() -> void:
 
 
 func toggle_wide() -> void:
-	var wide: bool = _screen_holder.size.x < 700.0
-	_screen_holder.size.x = 946.0 if wide else float(SCREEN_SIZE.x)
+	_roomy = not _roomy
+	_widen.text = "Bigger text" if _roomy else "More room"
 	_layout_screen()
 
 
+## WinyOS is laid out small, so it reads big, and drawn with as many pixels as
+## the window really has, so it stays sharp at any size.
 func _layout_screen() -> void:
-	var width: float = _screen_holder.size.x
-	_screen_holder.position = Vector2((960.0 - width) * 0.5, 34)
-	UIKit.place(_frame, Rect2(_screen_holder.position.x - 6, 28, width + 12, 512))
-	office.desktop.size = Vector2(width, SCREEN_SIZE.y)
-	_leave_computer.position = Vector2(770, 4)
+	var sharpness: float = clampf(get_viewport().get_screen_transform().get_scale().x, 1.0, 4.0)
+	var logical: Vector2i = Vector2i((DISPLAY.size / (1.0 if _roomy else ZOOM)).round())
+	_screen_view.size = Vector2i((DISPLAY.size * sharpness).round())
+	_screen_view.size_2d_override = logical
+	_screen_holder.size = Vector2(_screen_view.size)
+	_screen_holder.scale = DISPLAY.size / Vector2(_screen_view.size)
+	_screen_holder.position = Vector2(DISPLAY.position.x if computer_open else -3000.0, DISPLAY.position.y)
+	office.desktop.size = Vector2(logical)
+	if _leave_computer != null:
+		_leave_computer.position = Vector2(712, 4)
+
+
+## Where a point of WinyOS is on the game's screen.
+func screen_point(at: Vector2) -> Vector2:
+	return DISPLAY.position + at * DISPLAY.size / Vector2(_screen_view.size_2d_override)
 
 
 # ---------------------------------------------------------------- sitting

@@ -9,6 +9,7 @@ signal notified(title: String, message: String)
 signal case_review_requested(owner: int)
 
 const APPS: Dictionary = {
+	"window": ["At the Window", "database", "res://scripts/desktop/apps/window_app.gd", Vector2(470, 350)],
 	"database": ["Employee Database", "database", "res://scripts/desktop/apps/database_app.gd", Vector2(430, 370)],
 	"scanner": ["ID Scanner", "scanner", "res://scripts/desktop/apps/scanner_app.gd", Vector2(330, 320)],
 	"email": ["WinyMail", "mail", "res://scripts/desktop/apps/email_app.gd", Vector2(440, 320)],
@@ -24,7 +25,7 @@ const APPS: Dictionary = {
 	"about": ["About WinyOS", "about", "res://scripts/desktop/apps/about_app.gd", Vector2(310, 270)],
 	"recovery": ["Record Recovery", "database", "res://scripts/desktop/apps/recovery_app.gd", Vector2(440, 400)],
 }
-const SHORTCUTS: Array[String] = ["database", "scanner", "email", "cameras", "incidents", "evidence", "store", "files", "recycle", "calculator", "settings", "update", "about"]
+const SHORTCUTS: Array[String] = ["window", "database", "scanner", "email", "cameras", "incidents", "evidence", "store", "files", "recycle", "calculator", "settings", "update", "about"]
 const DEAD_SHORTCUTS: Array = [["Synergy.lnk", "synergy"], ["Productivity Booster", "junk"], ["DO NOT CLICK", "junk"]]
 const WALLPAPERS: Array = [["Corporate Teal", "#1f6f78"], ["Beige Ambition", "#a89c7a"], ["Night Shift", "#1c2340"], ["Winy Green", "#2f6b45"], ["Plum Meeting", "#5a3560"]]
 const ACCENTS: Array = [["Blue", "#213d8c"], ["Green", "#1f6b3a"], ["Purple", "#53288c"], ["Graphite", "#3a3f48"]]

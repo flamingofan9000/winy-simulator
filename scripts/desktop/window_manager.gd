@@ -21,6 +21,10 @@ func open(id: String, title: String, factory: Callable, rect: Rect2, options: Di
 		return existing
 	var window: WinyWindow = WinyWindow.new()
 	add_child(window)
+	if WinyWindow.remembered.has(id):
+		var kept: Vector2 = WinyWindow.remembered[id]
+		rect.size = kept.min(size) if size.x > 0.0 else kept
+		rect.position = rect.position.min((size - rect.size).max(Vector2.ZERO))
 	window.setup(id, title, factory.call() as Control, rect, options)
 	window.close_requested.connect(func(which: WinyWindow) -> void: close(which.app_id))
 	window.state_changed.connect(func(_which: WinyWindow) -> void: windows_changed.emit())

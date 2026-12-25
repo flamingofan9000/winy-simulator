@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Winy Simulator"
-config/version="2.2.0"
+config/version="1.0.0"
 config/update_repo="flamingofan9000/winy-simulator"
 config/description="A corporate identity verification simulator."
 run/main_scene="res://scenes/immersive/mode_select.tscn"
