@@ -60,7 +60,8 @@ and not in the browser version.
 
 ## Multiplayer
 
-Main menu > **Multiplayer**. Two to four players; the host's game decides everything. Everyone needs the same version.
+Main menu > **Multiplayer**. Two to four players; the host's game decides everything. Versions that differ can still play together:
+see Compatibility Mode below.
 
 | Method | Host does | Others do |
 |---|---|---|
@@ -77,7 +78,13 @@ Main menu > **Multiplayer**. Two to four players; the host's game decides everyt
 
 In Immersive mode shared sessions work the same way: Immersive and Classic players can play together. Immersive players see each other, share the elevator and take breaks separately. The shared Day 16 is the original headquarters fight.
 
-Versions cannot join each other; everyone needs the same one.
+### Compatibility Mode
+
+From 1.1.1, co-op works across versions 1.0.0, 1.1.0 and newer. Whoever is behind the newest version in the session is marked `LOW-VER`, and shared features they do not have are switched off for everyone until they leave. With a 1.0.0 player that means no daily quotas, fines or interest.
+
+- If the newer player hosts, the older one may be told the version is different the first time. Pressing Join again gets them in. An older copy never says its version first, so the host tries one number at a time.
+- If the older player hosts, the newer one just joins.
+- 2.x builds from before the version numbers restarted are not supported.
 
 ## Saves
 

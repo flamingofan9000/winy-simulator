@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Winy Simulator"
 config/description="A corporate identity verification simulator."
-config/version="1.1.0"
+config/version="1.1.1"
 run/main_scene="res://scenes/immersive/mode_select.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.05, 0.07, 0.12, 1)

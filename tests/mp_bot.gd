@@ -352,6 +352,12 @@ func _client_run() -> void:
 	if not Net.online:
 		await finish()
 		return
+	var lowest: String = _arg("lowest", "")
+	if not lowest.is_empty():
+		await until(func() -> bool: return Compat.lowest() == lowest and not Compat.note().is_empty(), 10.0, "the older version in the roster")
+		var marked: Array = Net.players.values().filter(func(player: Dictionary) -> bool: return str(player["name"]).ends_with(Compat.TAG))
+		check(not marked.is_empty(), "someone is marked LOW-VER (%s)" % ", ".join(Net.players.values().map(func(player: Dictionary) -> String: return str(player["name"]))))
+		check(Compat.has("quotas") == not Updater.newer("1.1.0", lowest), "the joined player agrees about quotas")
 	if behaviour == "flood":
 		await wait(1.0)
 		for i: int in 400:
@@ -520,6 +526,12 @@ func _scenario_flow() -> void:
 	var game: CoopHost = Net.game
 	await until(func() -> bool: return scene_is("CoopOffice"), 30.0, "the office")
 	var planned: int = game._roster.size()
+	var lowest: String = _arg("lowest", "")
+	if not lowest.is_empty():
+		var names: Array = Net.players.values().map(func(player: Dictionary) -> String: return str(player["name"]))
+		check(Compat.lowest() == lowest, "the host detected version %s (%s)" % [Compat.lowest(), ", ".join(names)])
+		check(names.any(func(name: String) -> bool: return name.ends_with(Compat.TAG)), "the older player is marked LOW-VER")
+		check(not str(Net.players[1]["name"]).ends_with(Compat.TAG), "the newest version is not marked")
 	check(planned >= expected * 3, "visitor count scales with players (%d for %d)" % [planned, expected])
 	for day: int in [1, 2]:
 		if not await until(func() -> bool: return game.phase == "report", 200.0, "the day %d report" % day):
@@ -534,8 +546,12 @@ func _scenario_flow() -> void:
 		check(unique.size() == indices.size(), "no visitor was resolved twice on day %d" % day)
 		check(handled == indices.size(), "verdicts (%d) match resolved visitors (%d) on day %d" % [handled, indices.size(), day])
 		check(rows.size() >= Net.players.size(), "each employee has an individual report")
-		check(Quota.got() == int(total["correct"]) and Quota.need() > 0, "the team quota counts everyone (%d/%d)" % [Quota.got(), Quota.need()])
-		check(str(game.last_report["quota"]).begins_with("Quota "), "the report says how the quota went")
+		if Compat.has("quotas"):
+			check(Quota.got() == int(total["correct"]) and Quota.need() > 0, "the team quota counts everyone (%d/%d)" % [Quota.got(), Quota.need()])
+			check(str(game.last_report["quota"]).begins_with("Quota "), "the report says how the quota went")
+		else:
+			check(Quota.need() == 0 and str(game.last_report["quota"]).is_empty(), "daily quotas are off for an older player")
+			check((game.shared()["campaign"]["quota"] as Dictionary).is_empty(), "nobody is sent a quota")
 		print("STATE money=%d day=%d" % [GameManager.money(), day])
 		var expected_file: Dictionary = CoopData.read(game.slot_path)
 		check(int(expected_file["campaign"]["money"]) == GameManager.money(), "the multiplayer save holds the shared funds")

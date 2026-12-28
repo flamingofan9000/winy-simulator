@@ -2,7 +2,8 @@ class_name Quota
 ## The daily quota: a number of correct verdicts the department owes, together.
 ## Each one short is fined from the shared money, which can go into debt. Debt
 ## charges interest overnight and, past the limit, closes the company. All of it
-## lives in the campaign, so the host's copy is what every player sees.
+## lives in the campaign, so the host's copy is what every player sees. In
+## Compatibility Mode with someone too old to see it, the quota is not enforced.
 
 ## Share of the day's visitors that must be judged correctly, by difficulty.
 const SHARE: Array = [0.6, 0.7, 0.8]
@@ -14,7 +15,7 @@ const REPUTATION_COST: int = 3
 
 
 static func state() -> Dictionary:
-	return GameManager.campaign.get("quota", {})
+	return GameManager.campaign.get("quota", {}) if Compat.has("quotas") else {}
 
 
 static func need() -> int:
@@ -27,7 +28,8 @@ static func got() -> int:
 
 ## Sets today's figure. A shift resumed halfway keeps the one it started with.
 static func open(day: int, visitors: int) -> void:
-	if int(state().get("day", 0)) == day:
+	# Opened even while paused, so it is current if the older player leaves.
+	if int((GameManager.campaign.get("quota", {}) as Dictionary).get("day", 0)) == day:
 		return
 	# The last day ends in something worse than a fine.
 	var owed: int = 0 if day >= GameManager.LAST_DAY else maxi(1, floori(visitors * float(SHARE[GameManager.difficulty()])))
@@ -58,7 +60,7 @@ static func settle(correct: int) -> Dictionary:
 
 ## Overnight, on the way to the next day.
 static func charge_interest() -> void:
-	var amount: int = ceili(-GameManager.money() * INTEREST) if GameManager.money() < 0 else 0
+	var amount: int = ceili(-GameManager.money() * INTEREST) if GameManager.money() < 0 and Compat.has("quotas") else 0
 	GameManager.campaign["interest"] = amount
 	if amount > 0:
 		GameManager.add_money(-amount)

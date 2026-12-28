@@ -63,6 +63,11 @@ var _token: String = ""
 var _seats: Dictionary = {}
 var _pending: Dictionary = {}
 var _nonces: Dictionary = {}
+## Client: the host's real version. Host: which older version it offers next, and
+## what each caller still signing in was offered. See Compat.
+var host_version: String = ""
+var _probe: int = 0
+var _probed: Dictionary = {}
 var _banned: Dictionary = {}
 var _failures: Array[int] = []
 var _deadline: float = 0.0
@@ -178,7 +183,8 @@ func host(how: String, port_number: int, secret: String, name: String) -> String
 	_arm_auth()
 	multiplayer.multiplayer_peer = peer
 	_seats[1] = my_seat()
-	players[1] = {"name": player_name, "choice": my_choice, "ready": false, "ping": 0, "status": ""}
+	players[1] = {"name": player_name, "base": player_name, "version": NetProtocol.game_version(),
+		"choice": my_choice, "ready": false, "ping": 0, "status": ""}
 	game = CoopHost.new()
 	game.name = "Game"
 	add_child(game)
@@ -222,6 +228,7 @@ func join(how: String, address: String, secret: String, name: String) -> String:
 	online = false
 	method = how
 	_password = secret
+	host_version = ""
 	player_name = _name_or_default(name)
 	last_join = {"method": how, "address": address, "password": secret, "name": player_name}
 	_deadline = float(CONNECT_TIMEOUT[how])
@@ -259,6 +266,9 @@ func leave() -> void:
 	_seats.clear()
 	_pending.clear()
 	_nonces.clear()
+	_probed.clear()
+	_probe = 0
+	host_version = ""
 	_banned.clear()
 	_failures.clear()
 	_last_heard.clear()
@@ -400,7 +410,11 @@ func _on_authenticating(id: int) -> void:
 		return
 	var nonce: String = Crypto.new().generate_random_bytes(16).hex_encode()
 	_nonces[id] = nonce
-	_auth_send(id, {"t": "challenge", "nonce": nonce, "protocol": NetProtocol.PROTOCOL, "version": NetProtocol.game_version()})
+	# Older copies only answer to their own number, so "version" is the one on
+	# offer and "real" is ours, which newer copies read instead.
+	_probed[id] = Compat.OLDER[_probe]
+	_auth_send(id, {"t": "challenge", "nonce": nonce, "protocol": NetProtocol.PROTOCOL, "version": _probed[id],
+		"real": NetProtocol.game_version()})
 
 
 func _on_auth_data(id: int, bytes: PackedByteArray) -> void:
@@ -420,13 +434,18 @@ func _host_check(id: int, body: Dictionary) -> void:
 		return
 	var nonce: String = _nonces[id]
 	_nonces.erase(id)
+	var offered: String = str(_probed.get(id, ""))
+	_probed.erase(id)
 	var token: String = str(body.get("token", ""))
 	if str(body.get("t", "")) != "hello" or token.length() < 32 or token.length() > 64:
 		_refuse(id, "malformed")
 		return
-	if int(body.get("protocol", 0)) != NetProtocol.PROTOCOL or str(body.get("version", "")) != NetProtocol.game_version():
+	var claimed: String = str(body.get("version", ""))
+	if int(body.get("protocol", 0)) != NetProtocol.PROTOCOL or (claimed != NetProtocol.game_version() and claimed != offered):
 		_refuse(id, "version")
 		return
+	# Copies too old to send "real" are exactly what they claim to be.
+	var version: String = NetProtocol.clean_text(str(body.get("real", claimed)), 16)
 	var seat: String = token.sha256_text()
 	if _banned.has(seat):
 		_refuse(id, "banned")
@@ -448,7 +467,7 @@ func _host_check(id: int, body: Dictionary) -> void:
 		_refuse(id, "full")
 		return
 	var choice: Variant = body.get("choice")
-	_pending[id] = {"seat": seat, "name": _unique_name(_name_or_default(str(body.get("name", "")))),
+	_pending[id] = {"seat": seat, "version": version, "name": _unique_name(_name_or_default(str(body.get("name", "")))),
 		"choice": Cosmetics.clean(choice as Dictionary if choice is Dictionary else {})}
 	_auth_send(id, {"t": "welcome"})
 	(multiplayer as SceneMultiplayer).complete_auth(id)
@@ -457,7 +476,7 @@ func _host_check(id: int, body: Dictionary) -> void:
 func _unique_name(name: String) -> String:
 	var taken: Array = []
 	for info: Dictionary in players.values():
-		taken.append(info["name"])
+		taken.append(info.get("base", info["name"]))
 	var candidate: String = name
 	var number: int = 2
 	while taken.has(candidate):
@@ -477,10 +496,16 @@ func _refuse(id: int, code: String) -> void:
 func _client_reply(id: int, body: Dictionary) -> void:
 	match str(body.get("t", "")):
 		"challenge":
-			if int(body.get("protocol", 0)) != NetProtocol.PROTOCOL or str(body.get("version", "")) != NetProtocol.game_version():
+			# An older host is met on its own terms; a newer one has to offer ours.
+			var offered: String = str(body.get("version", ""))
+			var real: String = str(body.get("real", offered))
+			var mine: String = NetProtocol.game_version()
+			if int(body.get("protocol", 0)) != NetProtocol.PROTOCOL or not (Compat.can_talk(real) or offered == mine):
 				_fail_join.call_deferred("version")
 				return
-			_auth_send(id, {"t": "hello", "protocol": NetProtocol.PROTOCOL, "version": NetProtocol.game_version(),
+			host_version = real
+			_auth_send(id, {"t": "hello", "protocol": NetProtocol.PROTOCOL,
+				"version": real if Compat.can_talk(real) else mine, "real": mine,
 				"proof": NetProtocol.proof(_password, str(body.get("nonce", ""))), "name": player_name,
 				"token": _token, "choice": my_choice})
 		"welcome":
@@ -498,6 +523,11 @@ func _fail_join(code: String) -> void:
 
 
 func _on_auth_timeout(id: int) -> void:
+	# Left without answering: probably a copy that wants a different number.
+	if is_host and _probed.has(id):
+		_probed.erase(id)
+		_probe = (_probe + 1) % Compat.OLDER.size()
+		host_notice("Someone left during sign-in. If a colleague is on an older version, ask them to press Join again.")
 	_nonces.erase(id)
 	_pending.erase(id)
 
@@ -546,13 +576,19 @@ func _on_peer_connected(id: int) -> void:
 	_tune_peer(id)
 	_seats[id] = info["seat"]
 	_last_heard[id] = Time.get_ticks_msec()
-	players[id] = {"name": info["name"], "choice": info["choice"], "ready": false, "ping": 0, "status": ""}
+	players[id] = {"name": info["name"], "base": info["name"], "version": info["version"],
+		"choice": info["choice"], "ready": false, "ping": 0, "status": ""}
+	Compat.tag(players)
 	to(id, "welcome", {"id": id})
 	_broadcast_roster()
 	for entry: Dictionary in chat_log.slice(-12):
 		to(id, "chat", entry)
-	host_notice("%s has clocked in." % info["name"])
+	host_notice("%s has clocked in." % players[id]["name"])
+	if not Compat.note().is_empty():
+		host_notice(Compat.note())
 	game.player_joined(id)
+	# A feature may just have been switched off for everyone.
+	game.publish()
 
 
 func _on_peer_disconnected(id: int) -> void:
@@ -575,7 +611,10 @@ func _drop(id: int) -> void:
 		api.disconnect_peer(id)
 	if game != null:
 		game.player_left(id, seat)
+	Compat.tag(players)
 	_broadcast_roster()
+	if game != null:
+		game.publish()
 	host_notice("%s has become unavailable for comment." % name)
 
 
@@ -705,6 +744,10 @@ func _deliver(kind: String, data: Dictionary) -> void:
 				players.clear()
 				for key: Variant in data["players"]:
 					players[int(key)] = data["players"][key]
+				# Older hosts send no versions and mark nobody.
+				if players.has(1) and not (players[1] as Dictionary).has("version"):
+					players[1]["version"] = host_version
+				Compat.tag(players)
 				lobby = data["lobby"]
 				invite = str(data["invite"])
 				chat_muted = bool(data["muted"])

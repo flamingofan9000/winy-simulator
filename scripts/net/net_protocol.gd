@@ -63,7 +63,7 @@ const TYPE_CODES: Dictionary = {"s": TYPE_STRING, "i": TYPE_INT, "b": TYPE_BOOL,
 
 ## Join refusals: code -> [corporate headline, useful explanation].
 const REJECTIONS: Dictionary = {
-	"version": ["IDENTITY VERIFICATION FAILED.", "The host is running a different version of Winy Simulator. Both players need the same build."],
+	"version": ["IDENTITY VERIFICATION FAILED.", "The host is running a different version of Winy Simulator. If the host's is newer, press Join again; if not, both players need the same build."],
 	"password": ["Unauthorized Riny connection rejected.", "The session password is wrong."],
 	"full": ["All desks are occupied.", "This session already has four employees."],
 	"banned": ["You have been let go.", "The host removed you from this session."],
@@ -73,7 +73,7 @@ const REJECTIONS: Dictionary = {
 
 
 static func game_version() -> String:
-	return str(ProjectSettings.get_setting("application/config/version", "1.1.0"))
+	return str(ProjectSettings.get_setting("application/config/version", "1.1.1"))
 
 
 static func valid_request(kind: Variant, data: Variant) -> bool:

@@ -345,7 +345,7 @@ func _check_tailscale(then: Callable) -> void:
 
 func open_diagnostics() -> void:
 	_clear("Connection Diagnostics")
-	_line("Game version %s, network protocol %d. Everyone needs the same." % [NetProtocol.game_version(), NetProtocol.PROTOCOL])
+	_line("Game version %s, network protocol %d. Versions %s can also play together (Compatibility Mode)." % [NetProtocol.game_version(), NetProtocol.PROTOCOL, " and ".join(Compat.OLDER)])
 	var addresses: PackedStringArray = Net.local_addresses()
 	_line("Network addresses: %s" % (", ".join(addresses) if not addresses.is_empty() else "none - this PC is not on a network"))
 	_line("LAN and Tailscale port %d (UDP): %s" % [NetProtocol.DEFAULT_PORT, _probe_udp()])

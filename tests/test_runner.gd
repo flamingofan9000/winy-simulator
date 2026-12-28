@@ -52,7 +52,7 @@ func _run() -> void:
 	for suffix: String in ["", ".bak", ".tmp"]:
 		DirAccess.remove_absolute("user://test_winy_save.json" + suffix)
 	SaveManager.data = SaveManager.default_data()
-	for name: String in ["data", "save", "menus", "settings", "update", "office", "quota", "desktop", "events", "incident", "day16", "clicks"]:
+	for name: String in ["data", "save", "menus", "settings", "update", "office", "quota", "compat", "desktop", "events", "incident", "day16", "clicks"]:
 		if only.is_empty() or only == name:
 			group = name
 			var before: int = failures.size()
@@ -544,6 +544,28 @@ func test_office() -> void:
 
 
 # ---------------------------------------------------------------- desktop
+
+## An older player in the session pauses what they cannot see; leaving restores it.
+func test_compat() -> void:
+	_fresh_campaign(1, 6)
+	Quota.open(5, 6)
+	Net.active = true
+	Net.players = {1: {"name": "Boss", "version": NetProtocol.game_version()}, 2: {"name": "Old", "version": "1.0.0"}}
+	Compat.tag(Net.players)
+	Compat.tag(Net.players)
+	check(Net.players[2]["name"] == "Old [LOW-VER]" and Net.players[1]["name"] == "Boss", "the older player is marked, once")
+	check(not Compat.has("quotas") and "1.0.0" in Compat.note(), "1.0.0 has no quotas")
+	Quota.open(6, 6)
+	var money: int = GameManager.money()
+	check(Quota.need() == 0 and Quota.settle(0).is_empty() and GameManager.money() == money, "no quota and no fine meanwhile")
+	Net.players.erase(2)
+	check(Compat.has("quotas") and Compat.note().is_empty() and Quota.need() == 4, "today's quota applies once they leave")
+	Net.players = {1: {"name": "Boss", "version": "1.1.0"}, 2: {"name": "Me"}}
+	Compat.tag(Net.players)
+	check(Net.players[1]["name"] == "Boss [LOW-VER]" and Compat.has("quotas"), "an older host is marked too")
+	Net.active = false
+	Net.players.clear()
+
 
 ## The day's target, the fine for missing it, and what debt does.
 func test_quota() -> void:

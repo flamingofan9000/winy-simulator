@@ -209,6 +209,11 @@ func refresh() -> void:
 			var kick: Button = UIKit.button("Kick", Net.kick.bind(id), Vector2(40, 22), 10)
 			kick.name = "Kick%d" % id
 			row.add_child(kick)
+	if not Compat.note().is_empty():
+		var compat: Label = UIKit.label(Compat.note(), 11, UIKit.BAD, true)
+		compat.name = "CompatNote"
+		compat.custom_minimum_size.x = 200
+		_players.add_child(compat)
 	_invite.text = _invite_text()
 	_copy.disabled = Net.invite.is_empty()
 	_premium_locks()

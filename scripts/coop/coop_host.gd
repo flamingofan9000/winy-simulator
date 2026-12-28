@@ -218,6 +218,9 @@ func shared() -> Dictionary:
 	campaign["seed"] = 0
 	campaign["day_state"] = {}
 	campaign["history"] = (campaign.get("history", []) as Array).slice(-40)
+	if not Compat.has("quotas"):
+		campaign["quota"] = {}
+		campaign["interest"] = 0
 	return {"campaign": campaign, "profile": data["profile"]}
 
 
